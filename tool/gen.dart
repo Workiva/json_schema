@@ -3,6 +3,7 @@
 // (one up from here). The `gen-fixtures` command in the Makefile will do the right thing.
 
 import 'dart:io';
+
 import 'package:collection/collection.dart' show IterableExtension;
 
 final String remotesDirectory = 'test/JSON-Schema-Test-Suite/remotes';
@@ -29,14 +30,16 @@ bool generateFileMapFromDirectory(
   Map<String, String> schemaFiles = {};
   for (final directory in directories) {
     for (final file in _jsonFiles(directory)) {
-      schemaFiles[file.path.replaceFirst(directory, host)] = file.readAsStringSync();
+      schemaFiles[file.path.replaceFirst(directory, host)] = file
+          .readAsStringSync();
     }
   }
 
   final generatedFile = File(outputFile);
   final String oldGeneratedContents = generatedFile.readAsStringSync();
 
-  final fileContents = '''
+  final fileContents =
+      '''
 // GENERATED CODE - DO NOT MODIFY BY HAND
 Map<String, $rootType> $variableName = {
   ${_generateRemoteEntries(schemaFiles, skipFiles: skipFiles)}
@@ -48,12 +51,18 @@ Map<String, $rootType> $variableName = {
 }
 
 // Schema File map entry generator.
-String _generateRemoteEntries(Map<String, String> schemaFiles,
-    {List<String> skipFiles = const [], String fileType = 'String'}) {
+String _generateRemoteEntries(
+  Map<String, String> schemaFiles, {
+  List<String> skipFiles = const [],
+  String fileType = 'String',
+}) {
   final List<String> entries = [];
   bool isFirst = true;
   schemaFiles.forEach((String path, String fileContents) {
-    if (skipFiles.firstWhereOrNull((fileName) => path.endsWith(fileName))?.isNotEmpty == true) {
+    if (skipFiles
+            .firstWhereOrNull((fileName) => path.endsWith(fileName))
+            ?.isNotEmpty ==
+        true) {
       return;
     }
     entries.add(
@@ -69,9 +78,11 @@ String _generateRemoteEntries(Map<String, String> schemaFiles,
 List<File> _jsonFiles(String rootDir) {
   final dir = Directory(rootDir);
 
-  List<File> files = List<File>.from(dir.listSync(recursive: true).where((f) {
-    return f is File && f.path.endsWith('.json');
-  }));
+  List<File> files = List<File>.from(
+    dir.listSync(recursive: true).where((f) {
+      return f is File && f.path.endsWith('.json');
+    }),
+  );
 
   return files..sort((f1, f2) => f1.path.compareTo(f2.path));
 }
@@ -81,7 +92,8 @@ void main([List<String>? args]) {
   bool shouldCheck = argsMutableCopy.contains('--check');
   argsMutableCopy.removeWhere((arg) => arg == '--check');
 
-  if (argsMutableCopy.isEmpty || argsMutableCopy[0] == 'specification_remotes') {
+  if (argsMutableCopy.isEmpty ||
+      argsMutableCopy[0] == 'specification_remotes') {
     final bool didChange = generateFileMapFromDirectory(
       [remotesDirectory],
       remotesOutputFile,
@@ -89,7 +101,9 @@ void main([List<String>? args]) {
       variableName: 'specificationRemotes',
     );
     if (didChange) {
-      print('Generation changed specification_remotes.dart. Please check in latest changes.');
+      print(
+        'Generation changed specification_remotes.dart. Please check in latest changes.',
+      );
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for specification_remotes.');
@@ -104,7 +118,9 @@ void main([List<String>? args]) {
       variableName: 'additionalRemotes',
     );
     if (didChange) {
-      print('Generation changed additional_remotes.dart. Please check in latest changes.');
+      print(
+        'Generation changed additional_remotes.dart. Please check in latest changes.',
+      );
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for additional_remotes.');
@@ -119,7 +135,9 @@ void main([List<String>? args]) {
       variableName: 'specificationTests',
     );
     if (didChange) {
-      print('Generation changed additional_remotes.dart. Please check in latest changes.');
+      print(
+        'Generation changed additional_remotes.dart. Please check in latest changes.',
+      );
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for additional_remotes.');

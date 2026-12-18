@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -46,14 +47,15 @@ main() {
     r"$id": "https://example.com/geographical-location.schema.json",
     r"$schema": "http://json-schema.org/draft-06/schema#",
     "title": "Longitude and Latitude",
-    "description": "A geographical coordinate on a planet (most commonly Earth).",
+    "description":
+        "A geographical coordinate on a planet (most commonly Earth).",
     "required": ["latitude", "longitude"],
     "type": "object",
     "properties": {
       "name": {"type": "string"},
       "latitude": {"type": "number", "minimum": -90, "maximum": 90},
-      "longitude": {"type": "number", "minimum": -180, "maximum": 180}
-    }
+      "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+    },
   };
 
   final RefProvider refProvider = RefProvider.sync((String ref) {
@@ -70,35 +72,21 @@ main() {
 
   final schema = JsonSchema.create({
     'type': 'array',
-    'items': {r'$ref': 'https://example.com/geographical-location.schema.json'}
+    'items': {r'$ref': 'https://example.com/geographical-location.schema.json'},
   }, refProvider: refProvider);
 
   final workivaLocations = [
-    {
-      'name': 'Ames',
-      'latitude': 41.9956731,
-      'longitude': -93.6403663,
-    },
-    {
-      'name': 'Scottsdale',
-      'latitude': 33.4634707,
-      'longitude': -111.9266617,
-    }
+    {'name': 'Ames', 'latitude': 41.9956731, 'longitude': -93.6403663},
+    {'name': 'Scottsdale', 'latitude': 33.4634707, 'longitude': -111.9266617},
   ];
 
   final badLocations = [
-    {
-      'name': 'Bad Badlands',
-      'latitude': 181,
-      'longitude': 92,
-    },
-    {
-      'name': 'Nowhereville',
-      'latitude': -2000,
-      'longitude': 7836,
-    }
+    {'name': 'Bad Badlands', 'latitude': 181, 'longitude': 92},
+    {'name': 'Nowhereville', 'latitude': -2000, 'longitude': 7836},
   ];
 
-  print('${json.encode(workivaLocations)} => ${schema.validate(workivaLocations)}');
+  print(
+    '${json.encode(workivaLocations)} => ${schema.validate(workivaLocations)}',
+  );
   print('${json.encode(badLocations)} => ${schema.validate(badLocations)}');
 }

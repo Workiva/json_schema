@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -77,7 +78,11 @@ Object _dateSetter(JsonSchema s, Object? value) {
 }
 
 // Validate the given data against the property.
-ValidationContext _validateMinDate(ValidationContext context, Object schemaProperty, Object instanceData) {
+ValidationContext _validateMinDate(
+  ValidationContext context,
+  Object schemaProperty,
+  Object instanceData,
+) {
   if (schemaProperty is! DateTime) {
     context.addError('schema is not a date time object.');
   }
@@ -99,7 +104,11 @@ ValidationContext _validateMinDate(ValidationContext context, Object schemaPrope
 }
 
 // Validate the given data against the property.
-ValidationContext _validateMaxDate(ValidationContext context, Object schemaProperty, Object instanceData) {
+ValidationContext _validateMaxDate(
+  ValidationContext context,
+  Object schemaProperty,
+  Object instanceData,
+) {
   if (schemaProperty is! DateTime) {
     context.addError('schema is not a date time object.');
   }

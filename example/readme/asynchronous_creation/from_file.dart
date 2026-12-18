@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -47,15 +48,9 @@ main() async {
   final schema = await JsonSchema.createFromUrl(file);
 
   // Create some examples to validate against the schema.
-  final workivaAmes = {
-    'latitude': 41.9956731,
-    'longitude': -93.6403663,
-  };
+  final workivaAmes = {'latitude': 41.9956731, 'longitude': -93.6403663};
 
-  final nowhereville = {
-    'latitude': -2000,
-    'longitude': 7836,
-  };
+  final nowhereville = {'latitude': -2000, 'longitude': 7836};
 
   print('$workivaAmes => ${schema.validate(workivaAmes)}'); // valid
   print('$nowhereville => ${schema.validate(nowhereville)}'); // invalid

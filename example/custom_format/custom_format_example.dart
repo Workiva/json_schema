@@ -38,7 +38,10 @@
 
 import 'package:json_schema/json_schema.dart';
 
-ValidationContext screamingCapsValidator(ValidationContext context, String instanceData) {
+ValidationContext screamingCapsValidator(
+  ValidationContext context,
+  String instanceData,
+) {
   if (instanceData.toUpperCase() != instanceData) {
     context.addError('"screaming-caps" format not accepted $instanceData');
   }
@@ -47,16 +50,13 @@ ValidationContext screamingCapsValidator(ValidationContext context, String insta
 
 main() {
   var customFormats = {'screaming-caps': screamingCapsValidator};
-  final schema = JsonSchema.create(
-    {
-      r'$schema': 'https://json-schema.org/draft/2020-12/schema',
-      r'$id': 'http://localhost:4321/screaming-caps-format-test',
-      'properties': {
-        'baz': {'type': 'string', 'format': 'screaming-caps'}
-      },
+  final schema = JsonSchema.create({
+    r'$schema': 'https://json-schema.org/draft/2020-12/schema',
+    r'$id': 'http://localhost:4321/screaming-caps-format-test',
+    'properties': {
+      'baz': {'type': 'string', 'format': 'screaming-caps'},
     },
-    customFormats: customFormats,
-  );
+  }, customFormats: customFormats);
 
   print(schema.validate({'baz': 'DO IT NOW'}, validateFormats: true).isValid);
   print(schema.validate({'baz': 'do it'}, validateFormats: true).isValid);

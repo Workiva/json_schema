@@ -22,7 +22,9 @@ class TypeValidators {
     for (final _ in enumValues) {
       for (int j = i + 1; j < enumValues.length; j++) {
         if (DeepCollectionEquality().equals(enumValues[i], enumValues[j])) {
-          throw FormatExceptions.error('enum values must be unique: $value [$i]==[$j]');
+          throw FormatExceptions.error(
+            'enum values must be unique: $value [$i]==[$j]',
+          );
         }
       }
       i++;
@@ -49,7 +51,9 @@ class TypeValidators {
     } else if (value is List) {
       typeList = value.map((v) => SchemaType.fromString(v)).toList();
     } else {
-      throw FormatExceptions.error('$key must be string or array: ${value.runtimeType}');
+      throw FormatExceptions.error(
+        '$key must be string or array: ${value.runtimeType}',
+      );
     }
     if (!typeList.contains(null)) {
       return typeList;
@@ -97,7 +101,8 @@ class TypeValidators {
       return schemaVersion;
     }
     throw FormatExceptions.error(
-        'Only draft 4, draft 6, draft 7, draft 2019-09, draft 2020-12, and custom schemas supported');
+      'Only draft 4, draft 6, draft 7, draft 2019-09, draft 2020-12, and custom schemas supported',
+    );
   }
 
   static Uri uri(String key, Object value) {
@@ -115,6 +120,7 @@ class TypeValidators {
       return id;
     }
     throw FormatExceptions.error(
-        "$key must start with a letter ([A-Za-z]), followed by any number of letters, digits ([0-9]), hyphens (\"-\"), underscores (\"_\"), colons (\":\"), or periods (\".\"): $value");
+      "$key must start with a letter ([A-Za-z]), followed by any number of letters, digits ([0-9]), hyphens (\"-\"), underscores (\"_\"), colons (\":\"), or periods (\".\"): $value",
+    );
   }
 }

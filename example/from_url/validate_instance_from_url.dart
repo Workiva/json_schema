@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");

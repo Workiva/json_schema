@@ -66,9 +66,12 @@ class JsonSchemaUtils {
   }
 }
 
-@Deprecated('4.0, to be removed in 5.0, use customVocabularies param of JsonSchema factories instead.')
+@Deprecated(
+  '4.0, to be removed in 5.0, use customVocabularies param of JsonSchema factories instead.',
+)
 class DefaultValidators {
-  emailValidator(String email) => JsonSchemaValidationRegexes.email.firstMatch(email) != null;
+  emailValidator(String email) =>
+      JsonSchemaValidationRegexes.email.firstMatch(email) != null;
 
   uriValidator(String uri) {
     try {
@@ -110,7 +113,7 @@ class DefaultValidators {
 
 /// [Hasher] can be replaced with [Object.hash()] once the minimum language version is set to 2.14
 class Hasher {
-// These functions were yanked from Dart 2.14 hashing functions.
+  // These functions were yanked from Dart 2.14 hashing functions.
   static int _combine(int hash, int value) {
     hash = 0x1fffffff & (hash + value);
     hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));

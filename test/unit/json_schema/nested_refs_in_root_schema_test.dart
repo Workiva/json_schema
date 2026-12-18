@@ -7,9 +7,9 @@ main() {
       final barSchema = await JsonSchema.createAsync({
         "properties": {
           "foo": {"\$ref": "http://localhost:1234/integer.json#"},
-          "bar": {"\$ref": "http://localhost:4321/string.json#"}
+          "bar": {"\$ref": "http://localhost:4321/string.json#"},
         },
-        "required": ["foo", "bar"]
+        "required": ["foo", "bar"],
       });
 
       final isValid = barSchema.validate({"foo": 2, "bar": "test"}).isValid;
@@ -21,7 +21,7 @@ main() {
 
     test('items', () async {
       final schema = await JsonSchema.createAsync({
-        "items": {"\$ref": "http://localhost:1234/integer.json"}
+        "items": {"\$ref": "http://localhost:1234/integer.json"},
       });
 
       final isValid = schema.validate([1, 2, 3, 4]).isValid;
@@ -38,9 +38,9 @@ main() {
             "anyOf": [
               {"\$ref": "http://localhost:1234/integer.json#"},
               {"\$ref": "http://localhost:4321/string.json#"},
-            ]
-          }
-        }
+            ],
+          },
+        },
       });
 
       final isValid = schema.validate([3.4]).isValid;
@@ -63,10 +63,10 @@ main() {
               "meta": {"type": "string"},
               "nodes": {
                 "type": "array",
-                "items": {"\$ref": "node.json"}
-              }
+                "items": {"\$ref": "node.json"},
+              },
             },
-            "required": ["meta", "nodes"]
+            "required": ["meta", "nodes"],
           };
         case 'http://localhost:1234/node.json':
           return {
@@ -75,9 +75,9 @@ main() {
             "type": "object",
             "properties": {
               "value": {"type": "number"},
-              "subtree": {"\$ref": "tree.json"}
+              "subtree": {"\$ref": "tree.json"},
             },
-            "required": ["value"]
+            "required": ["value"],
           };
         default:
           return null;
@@ -94,9 +94,9 @@ main() {
       "nodes": [
         {
           "value": 123,
-          "subtree": {"meta": "a string", "nodes": []}
-        }
-      ]
+          "subtree": {"meta": "a string", "nodes": []},
+        },
+      ],
     }).isValid;
 
     final isInvalid = schema.validate({
@@ -109,12 +109,12 @@ main() {
             "nodes": [
               {
                 "value": 123,
-                "subtree": {"meta": 123, "nodes": []}
-              }
-            ]
-          }
-        }
-      ]
+                "subtree": {"meta": 123, "nodes": []},
+              },
+            ],
+          },
+        },
+      ],
     }).isValid;
 
     expect(isValid, isTrue);

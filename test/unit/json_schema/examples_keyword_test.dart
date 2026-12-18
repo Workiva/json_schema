@@ -7,7 +7,7 @@ main() {
       test('should NOT be supported', () {
         final schema = JsonSchema.create({
           "type": "string",
-          "examples": ["This", "message", "is", "lost."]
+          "examples": ["This", "message", "is", "lost."],
         }, schemaVersion: SchemaVersion.draft4);
 
         expect(schema.examples.isEmpty, isTrue);
@@ -28,7 +28,7 @@ main() {
       test('should be supported', () {
         final schema = JsonSchema.create({
           "type": "string",
-          "examples": ["This", "message", "is", "not", "lost!"]
+          "examples": ["This", "message", "is", "not", "lost!"],
         }, schemaVersion: SchemaVersion.draft6);
 
         expect(schema.examples.length, equals(5));

@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -48,7 +49,7 @@ main() {
     'additionalProperties': false,
     'required': ['movies'],
     'properties': {
-      'movies': {r'$ref': '#/definitions/movie_map'}
+      'movies': {r'$ref': '#/definitions/movie_map'},
     },
     'definitions': {
       'movie': {
@@ -57,22 +58,22 @@ main() {
         'properties': {
           'title': {'type': 'string'},
           'year_made': {'type': 'integer'},
-          'rating': {'type': 'integer'}
-        }
+          'rating': {'type': 'integer'},
+        },
       },
       'movie_map': {
         'type': 'object',
         'additionalProperties': {r'$ref': '#/definitions/movie'},
-        'default': {}
-      }
-    }
+        'default': {},
+      },
+    },
   };
 
   final movies = {
     'movies': {
       'the mission': {'title': 'The Mission', 'year_made': 1986, 'rating': 5},
-      'troll 2': {'title': 'Troll 2', 'year_made': 1990, 'rating': 2}
-    }
+      'troll 2': {'title': 'Troll 2', 'year_made': 1990, 'rating': 2},
+    },
   };
 
   JsonSchema.createAsync(movieSchema).then((schema) {

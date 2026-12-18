@@ -32,9 +32,7 @@ final List<String> skippedDraft7FormatTestFiles = const [
 
 /// Optional tests for Draft 7 (Not Optional later,
 /// so needed for 2019-09, 2020-12, etc):
-final List<String> skippedOptionalDraft7TestFiles = const [
-  'content.json',
-];
+final List<String> skippedOptionalDraft7TestFiles = const ['content.json'];
 
 /// Optional tests for all drafts.
 final List<String> skippedOptionalTestFiles = const [
@@ -52,7 +50,7 @@ final List<String> skippedNonWorkingTestFiles = const [
   'id.json',
   'unknownKeyword.json',
   // Not passing in the browser (Draft 4 Only)
-  'zeroTerminatedFloats.json'
+  'zeroTerminatedFloats.json',
 ];
 
 final List<String> commonSkippedTestFiles = [
@@ -66,7 +64,7 @@ final List<String> commonSkippedTestFiles = [
   ...skippedOptionalTestFiles,
 
   // Non-passing Tests
-  ...skippedNonWorkingTestFiles
+  ...skippedNonWorkingTestFiles,
 ];
 
 /// All Skipped tests below are OPTIONAL format tests. Implementations make a best effort to support these.
@@ -159,7 +157,6 @@ final List<String> skippedIdnHostnameFormatTests = const [
   'validation of internationalized host names : ZERO WIDTH JOINER preceded by Virama', // idn-hostname.json
   'validation of internationalized host names : ZERO WIDTH NON-JOINER preceded by Virama', // idn-hostname.json
   'validation of internationalized host names : ZERO WIDTH NON-JOINER not preceded by Virama but matches regexp', // idn-hostname.json
-
   // Draft 2019 and later
   'validation of internationalized host names : illegal first char U+302E Hangul single dot tone mark',
   'validation of internationalized host names : contains illegal char U+302E Hangul single dot tone mark', // idn-hostname.json
@@ -284,7 +281,7 @@ final List<String> commonSkippedTests = [
   ...skippedRegexTests,
   ...skippedTimeTests,
   ...skippedURITests,
-  ...skippedUUIDTests
+  ...skippedUUIDTests,
 ];
 
 final List<String> draft2019SkippedTestFiles = [
