@@ -11,7 +11,8 @@ main() {
   io.serve(specFileHandlerWithCors, 'localhost', 1234);
 
   final additionalRemotesHandler = createStaticHandler('test/additional_remotes');
-  var additionalRemotesHandlerWithCors =
-      const Pipeline().addMiddleware(corsHeaders()).addHandler(additionalRemotesHandler);
+  var additionalRemotesHandlerWithCors = const Pipeline()
+      .addMiddleware(corsHeaders())
+      .addHandler(additionalRemotesHandler);
   io.serve(additionalRemotesHandlerWithCors, 'localhost', 4321);
 }

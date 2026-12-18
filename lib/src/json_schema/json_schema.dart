@@ -75,8 +75,8 @@ final Map<SchemaVersion, JsonSchema> _emptySchemas = {};
 /// result in a FormatException being thrown.
 class JsonSchema {
   JsonSchema._fromMap(this._root, Map? schemaMap, this._path, {JsonSchema? parent})
-      : _schemaMap = schemaMap != null ? Map<String, dynamic>.unmodifiable(schemaMap) : null,
-        _schemaBool = null {
+    : _schemaMap = schemaMap != null ? Map<String, dynamic>.unmodifiable(schemaMap) : null,
+      _schemaBool = null {
     if (schemaMap == null) {
       throw ArgumentError.notNull('schemaMap');
     }
@@ -100,8 +100,8 @@ class JsonSchema {
     List<CustomVocabulary>? customVocabularies,
     Map<String, Map<String, SchemaPropertySetter>>? customVocabMap,
     Map<String, ValidationContext Function(ValidationContext context, String instanceData)> customFormats = const {},
-  })  : _schemaMap = schemaMap != null ? Map<String, dynamic>.unmodifiable(schemaMap) : null,
-        _schemaBool = null {
+  }) : _schemaMap = schemaMap != null ? Map<String, dynamic>.unmodifiable(schemaMap) : null,
+       _schemaBool = null {
     if (schemaMap == null) {
       throw ArgumentError.notNull('schemaMap');
     }
@@ -197,7 +197,8 @@ class JsonSchema {
       )._thisCompleter.future;
     }
     throw ArgumentError(
-        'Data provided to createAsync is not valid: Data must be, or parse to a Map (or bool in draft6 or later). | $data');
+      'Data provided to createAsync is not valid: Data must be, or parse to a Map (or bool in draft6 or later). | $data',
+    );
   }
 
   /// Create a schema from JSON data.
@@ -255,7 +256,8 @@ class JsonSchema {
       );
     }
     throw ArgumentError(
-        'Data provided to JsonSchema.create is not valid: Data must be a Map or a String that parses to a Map (or bool in draft6 or later). | $data');
+      'Data provided to JsonSchema.create is not valid: Data must be a Map or a String that parses to a Map (or bool in draft6 or later). | $data',
+    );
   }
 
   /// Create a schema from a URL.
@@ -268,8 +270,12 @@ class JsonSchema {
     List<CustomVocabulary>? customVocabularies,
     Map<String, ValidationContext Function(ValidationContext context, String? instanceData)> customFormats = const {},
   }) {
-    return createClient().createFromUrl(schemaUrl,
-        schemaVersion: schemaVersion, customVocabularies: customVocabularies, customFormats: customFormats);
+    return createClient().createFromUrl(
+      schemaUrl,
+      schemaVersion: schemaVersion,
+      customVocabularies: customVocabularies,
+      customFormats: customFormats,
+    );
   }
 
   /// Create an empty schema.
@@ -506,7 +512,8 @@ class JsonSchema {
       // Throw an error if there are any remaining retrieval requests the ref provider couldn't resolve.
       if (_retrievalRequests.isNotEmpty) {
         throw FormatExceptions.error(
-            'When resolving schemas synchronously, all remote refs must be resolvable via a RefProvider. Found ${_retrievalRequests.length} unresolvable request(s): ${_retrievalRequests.map((r) => r.schemaUri).join(',')}');
+          'When resolving schemas synchronously, all remote refs must be resolvable via a RefProvider. Found ${_retrievalRequests.length} unresolvable request(s): ${_retrievalRequests.map((r) => r.schemaUri).join(',')}',
+        );
       }
     }
   }
@@ -548,7 +555,8 @@ class JsonSchema {
   }
 
   void _resolveMetaSchemasSync(Uri baseUri) {
-    final Map<String, dynamic>? staticSchema = getStaticSchemaByURI(baseUri) ??
+    final Map<String, dynamic>? staticSchema =
+        getStaticSchemaByURI(baseUri) ??
         _refProvider?.provide(baseUri.toString()) ??
         _refProvider?.provide('$baseUri#');
 
@@ -559,7 +567,8 @@ class JsonSchema {
 
   void _resolveMetaSchemasAsync(Uri baseUri) async {
     final refProvider = _refProvider ?? defaultUrlRefProvider;
-    final Map<String, dynamic>? staticSchema = getStaticSchemaByURI(baseUri) as Map<String, dynamic>? ??
+    final Map<String, dynamic>? staticSchema =
+        getStaticSchemaByURI(baseUri) as Map<String, dynamic>? ??
         await refProvider.provide(baseUri.toString()) ??
         await refProvider.provide('$baseUri#');
 
@@ -609,7 +618,8 @@ class JsonSchema {
     } else {
       // If the _refMap does not contain basePathUri, the ref was never resolved during validation.
       throw ArgumentError(
-          'Failed to get schema for path because the schema file ($basePathUri) could not be found. Unable to resolve path $pathUri');
+        'Failed to get schema for path because the schema file ($basePathUri) could not be found. Unable to resolve path $pathUri',
+      );
     }
 
     // Follow JSON Pointer path of fragments if provided.
@@ -659,12 +669,7 @@ class JsonSchema {
       firstError = e;
     }
     try {
-      secondResult = _recursiveResolvePath(
-        pathUri,
-        fragments,
-        resolvedSchema,
-        resolvedRefsEncountered,
-      );
+      secondResult = _recursiveResolvePath(pathUri, fragments, resolvedSchema, resolvedRefsEncountered);
     } catch (e) {
       secondError = e;
     }
@@ -689,8 +694,12 @@ class JsonSchema {
   }
 
   JsonSchema? _recursiveResolvePath(
-      Uri? pathUri, List<String> fragments, JsonSchema? baseSchema, Set<Uri?> refsEncountered,
-      {bool skipInitialRefCheck = false}) {
+    Uri? pathUri,
+    List<String> fragments,
+    JsonSchema? baseSchema,
+    Set<Uri?> refsEncountered, {
+    bool skipInitialRefCheck = false,
+  }) {
     // Set of properties that are ignored when set beside a `$ref`.
     final Set<String> consts = {r'$id', r'$schema', r'$comment'};
     if (fragments.isNotEmpty) {
@@ -739,7 +748,8 @@ class JsonSchema {
             // Fetched properties must be valid schemas.
             if (currentSchema is! JsonSchema) {
               throw FormatException(
-                  'Failed to get schema at path: "$fragment/$propertyKey". Property must be a valid schema : $currentSchema');
+                'Failed to get schema at path: "$fragment/$propertyKey". Property must be a valid schema : $currentSchema',
+              );
             }
           } else if (schemaValues is List<JsonSchema>) {
             // List properties use the following fragment to fetch the value by index.
@@ -750,7 +760,8 @@ class JsonSchema {
               currentSchema = schemaValues[schemaIndex];
             } catch (e) {
               throw FormatException(
-                  'Failed to get schema at path: "$fragment/$propertyIndex". Unable to resolve index.');
+                'Failed to get schema at path: "$fragment/$propertyIndex". Unable to resolve index.',
+              );
             }
           }
         } else {
@@ -764,7 +775,8 @@ class JsonSchema {
           currentSchema = currentSchema?._refMap[currentSchemaRefPath];
           if (currentSchema is! JsonSchema) {
             throw FormatException(
-                'Failed to get schema at path: "$fragment". Custom property must be a valid schema, but got : $currentSchema');
+              'Failed to get schema at path: "$fragment". Custom property must be a valid schema, but got : $currentSchema',
+            );
           }
         }
 
@@ -780,7 +792,11 @@ class JsonSchema {
           // If currentSchema has additional values, then traverse both paths to find the result.
           if (i + 1 < fragments.length && (currentSchema._schemaMap?.keys.toSet().difference(consts).length ?? 0) > 1) {
             return _resolveParallelPaths(
-                pathUri, fragments.sublist(i + 1, fragments.length), currentSchema, refsEncountered);
+              pathUri,
+              fragments.sublist(i + 1, fragments.length),
+              currentSchema,
+              refsEncountered,
+            );
           }
 
           currentSchema = _resolveSchemaWithAccounting(pathUri, currentSchema, refsEncountered);
@@ -831,7 +847,8 @@ class JsonSchema {
       return JsonSchema._fromBool(_root, schemaDefinition, path, parent: this);
     }
     throw ArgumentError(
-        'Data provided to createSubSchema is not valid: Must be a Map (or bool in draft6 or later). | $schemaDefinition');
+      'Data provided to createSubSchema is not valid: Must be a Map (or bool in draft6 or later). | $schemaDefinition',
+    );
   }
 
   JsonSchema? _fetchRefSchemaFromSyncProvider(Uri ref) {
@@ -846,7 +863,8 @@ class JsonSchema {
     // 1. Statically-known schema definition (skips ref provider)
     // 2. Base URI (example: localhost:1234/integer.json)
     // 3. Base URI with empty fragment (example: localhost:1234/integer.json#)
-    final Map<String, dynamic>? schemaDefinition = getStaticSchemaByURI(ref) as Map<String, dynamic>? ??
+    final Map<String, dynamic>? schemaDefinition =
+        getStaticSchemaByURI(ref) as Map<String, dynamic>? ??
         _refProvider?.provide(baseUri.toString()) ??
         _refProvider?.provide('$baseUri#');
 
@@ -867,7 +885,8 @@ class JsonSchema {
     // 1. Statically-known schema definition (skips ref provider)
     // 2. Base URI (example: localhost:1234/integer.json)
     // 3. Base URI with empty fragment (example: localhost:1234/integer.json#)
-    final dynamic schemaDefinition = getStaticSchemaByURI(ref) ??
+    final dynamic schemaDefinition =
+        getStaticSchemaByURI(ref) ??
         await refProvider!.provide(baseUri.toString()) ??
         await refProvider!.provide('$baseUri#');
 
@@ -1287,7 +1306,8 @@ class JsonSchema {
       'contentEncoding': (JsonSchema s, dynamic v) => s._setContentEncoding(v),
     });
 
-  static final Map<String, SchemaPropertySetter> _draft2019Core = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2019Core = <String, SchemaPropertySetter>{}
+    ..addAll({
       r'$id': (JsonSchema s, dynamic v) => s._setId(v),
       r'$schema': (JsonSchema s, Object? v) => s._setSchema(v),
       r'$anchor': (JsonSchema s, dynamic v) => s._setAnchor(v),
@@ -1298,7 +1318,8 @@ class JsonSchema {
       r'$comment': (JsonSchema s, dynamic v) => s._setComment(v),
       r'$defs': (JsonSchema s, dynamic v) => s._setDefs(v),
     });
-  static final Map<String, SchemaPropertySetter> _draft2019Applicator = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2019Applicator = <String, SchemaPropertySetter>{}
+    ..addAll({
       'additionalItems': (JsonSchema s, dynamic v) => s._setAdditionalItems(v),
       'unevaluatedItems': (JsonSchema s, dynamic v) => s._setUnevaluatedItems(v),
       'items': (JsonSchema s, dynamic v) => s._setItems(v),
@@ -1315,29 +1336,32 @@ class JsonSchema {
       'allOf': (JsonSchema s, dynamic v) => s._setAllOf(v),
       'anyOf': (JsonSchema s, dynamic v) => s._setAnyOf(v),
       'oneOf': (JsonSchema s, dynamic v) => s._setOneOf(v),
-      'not': (JsonSchema s, dynamic v) => s._setNot(v)
+      'not': (JsonSchema s, dynamic v) => s._setNot(v),
     });
 
-  static final Map<String, SchemaPropertySetter> _draft2019Content = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2019Content = <String, SchemaPropertySetter>{}
+    ..addAll({
       'contentMediaType': (JsonSchema s, dynamic v) => s._setContentMediaType(v),
       'contentEncoding': (JsonSchema s, dynamic v) => s._setContentEncoding(v),
-      'contentSchema': (JsonSchema s, dynamic v) => s._setContentSchema(v)
+      'contentSchema': (JsonSchema s, dynamic v) => s._setContentSchema(v),
     });
 
   static final Map<String, SchemaPropertySetter> _draft2019Format = <String, SchemaPropertySetter>{}
     ..addAll({'format': (JsonSchema s, dynamic v) => s._setFormat(v)});
 
-  static final Map<String, SchemaPropertySetter> _draft2019Metadata = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2019Metadata = <String, SchemaPropertySetter>{}
+    ..addAll({
       'title': (JsonSchema s, dynamic v) => s._setTitle(v),
       'description': (JsonSchema s, dynamic v) => s._setDescription(v),
       'default': (JsonSchema s, dynamic v) => s._setDefault(v),
       'deprecated': (JsonSchema s, dynamic v) => s._setDeprecated(v),
       'readOnly': (JsonSchema s, dynamic v) => s._setReadOnly(v),
       'writeOnly': (JsonSchema s, dynamic v) => s._setWriteOnly(v),
-      'examples': (JsonSchema s, dynamic v) => s._setExamples(v)
+      'examples': (JsonSchema s, dynamic v) => s._setExamples(v),
     });
 
-  static final Map<String, SchemaPropertySetter> _draft2019Validation = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2019Validation = <String, SchemaPropertySetter>{}
+    ..addAll({
       'multipleOf': (JsonSchema s, dynamic v) => s._setMultipleOf(v),
       'maximum': (JsonSchema s, dynamic v) => s._setMaximum(v),
       'exclusiveMaximum': (JsonSchema s, dynamic v) => s._setExclusiveMaximumV6(v),
@@ -1357,16 +1381,17 @@ class JsonSchema {
       'dependentRequired': (JsonSchema s, dynamic v) => s._setDependentRequired(v),
       'const': (JsonSchema s, dynamic v) => s._setConst(v),
       'enum': (JsonSchema s, dynamic v) => s._setEnum(v),
-      'type': (JsonSchema s, dynamic v) => s._setType(v)
+      'type': (JsonSchema s, dynamic v) => s._setType(v),
     });
 
-  static final Map<String, Map<String, SchemaPropertySetter>> _draft2019VocabMap = {}..addAll({
+  static final Map<String, Map<String, SchemaPropertySetter>> _draft2019VocabMap = {}
+    ..addAll({
       "https://json-schema.org/draft/2019-09/vocab/core": _draft2019Core,
       "https://json-schema.org/draft/2019-09/vocab/applicator": _draft2019Applicator,
       "https://json-schema.org/draft/2019-09/vocab/validation": _draft2019Validation,
       "https://json-schema.org/draft/2019-09/vocab/meta-data": _draft2019Metadata,
       "https://json-schema.org/draft/2019-09/vocab/format": _draft2019Format,
-      "https://json-schema.org/draft/2019-09/vocab/content": _draft2019Content
+      "https://json-schema.org/draft/2019-09/vocab/content": _draft2019Content,
     });
 
   static final Map<String, SchemaPropertySetter> _draft2020Core = <String, SchemaPropertySetter>{}
@@ -1385,7 +1410,8 @@ class JsonSchema {
       'items': (JsonSchema s, dynamic v) => s._setItemsDraft2020(v),
     });
 
-  static final Map<String, SchemaPropertySetter> _draft2020Unevaluated = <String, SchemaPropertySetter>{}..addAll({
+  static final Map<String, SchemaPropertySetter> _draft2020Unevaluated = <String, SchemaPropertySetter>{}
+    ..addAll({
       'unevaluatedItems': (JsonSchema s, dynamic v) => s._setUnevaluatedItems(v),
       'unevaluatedProperties': (JsonSchema s, dynamic v) => s._setUnevaluatedProperties(v),
     });
@@ -1406,7 +1432,8 @@ class JsonSchema {
   static final Map<String, SchemaPropertySetter> _draft2020Metadata = <String, SchemaPropertySetter>{}
     ..addAll(_draft2019Metadata);
 
-  static final Map<String, Map<String, SchemaPropertySetter>> _draft2020VocabMap = {}..addAll({
+  static final Map<String, Map<String, SchemaPropertySetter>> _draft2020VocabMap = {}
+    ..addAll({
       "https://json-schema.org/draft/2020-12/vocab/core": _draft2020Core,
       "https://json-schema.org/draft/2020-12/vocab/applicator": _draft2020Applicator,
       "https://json-schema.org/draft/2020-12/vocab/unevaluated": _draft2020Unevaluated,
@@ -1414,7 +1441,7 @@ class JsonSchema {
       "https://json-schema.org/draft/2020-12/vocab/meta-data": _draft2020Metadata,
       "https://json-schema.org/draft/2020-12/vocab/format-annotation": _draft2020FormatAnnotation,
       "https://json-schema.org/draft/2020-12/vocab/format-assertion": _draft2020FormatAssertion,
-      "https://json-schema.org/draft/2020-12/vocab/content": _draft2020Content
+      "https://json-schema.org/draft/2020-12/vocab/content": _draft2020Content,
     });
 
   static final Map<String, Map<String, SchemaPropertySetter>> _vocabMaps = {}
@@ -1454,8 +1481,9 @@ class JsonSchema {
     }
     Map<String, Map<String, SchemaPropertySetter>> accessorMap = {};
     for (final customVocabulary in customVocabularies) {
-      accessorMap[customVocabulary.vocabulary.toString()] = customVocabulary.keywordImplementations
-          .map((keyword, setter) => MapEntry(keyword, _setCustomProperty(keyword, setter)));
+      accessorMap[customVocabulary.vocabulary.toString()] = customVocabulary.keywordImplementations.map(
+        (keyword, setter) => MapEntry(keyword, _setCustomProperty(keyword, setter)),
+      );
     }
     return accessorMap;
   }
@@ -1950,14 +1978,17 @@ class JsonSchema {
         ? () => _fetchRefSchemaFromAsyncProvider(ref).then(addSchemaFunction)
         : () => _fetchRefSchemaFromAsyncProvider(ref, refProvider: defaultUrlRefProvider).then(addSchemaFunction);
 
-    final SyncRetrievalOperation? syncRefSchemaOperation =
-        _refProvider != null && ref != null ? (() => addSchemaFunction(_fetchRefSchemaFromSyncProvider(ref))) : null;
+    final SyncRetrievalOperation? syncRefSchemaOperation = _refProvider != null && ref != null
+        ? (() => addSchemaFunction(_fetchRefSchemaFromSyncProvider(ref)))
+        : null;
 
     /// Always add sub-schema retrieval requests to the [_root], as this is where the promise resolves.
-    _root!._retrievalRequests.add(RetrievalRequest()
-      ..schemaUri = ref
-      ..asyncRetrievalOperation = asyncRefSchemaOperation
-      ..syncRetrievalOperation = syncRefSchemaOperation);
+    _root!._retrievalRequests.add(
+      RetrievalRequest()
+        ..schemaUri = ref
+        ..asyncRetrievalOperation = asyncRefSchemaOperation
+        ..syncRetrievalOperation = syncRefSchemaOperation,
+    );
   }
 
   /// Prepends inherited Uri data to the ref if necessary.
@@ -2004,8 +2035,9 @@ class JsonSchema {
 
   /// Validate [instance] against this schema, returning the result
   /// with information about any validation errors or warnings that occurred.
-  ValidationResults validate(dynamic instance, {bool parseJson = false, bool? validateFormats}) => Validator(this)
-      .validate(instance, reportMultipleErrors: true, parseJson: parseJson, validateFormats: validateFormats);
+  ValidationResults validate(dynamic instance, {bool parseJson = false, bool? validateFormats}) =>
+      Validator(this)
+          .validate(instance, reportMultipleErrors: true, parseJson: parseJson, validateFormats: validateFormats);
 
   // --------------------------------------------------------------------------
   // JSON Schema Internal Operations
@@ -2110,12 +2142,16 @@ class JsonSchema {
   _setDefault(dynamic value) => _defaultValue = value;
 
   /// Validate, calculate and set the value of the 'definitions' JSON Schema keyword.
-  _setDefinitions(dynamic value) => (TypeValidators.object('definition', value))
-      .forEach((k, v) => _createOrRetrieveSchema('$_path/definitions/$k', v, (rhs) => _definitions[k] = rhs));
+  _setDefinitions(dynamic value) => (TypeValidators.object(
+    'definition',
+    value,
+  )).forEach((k, v) => _createOrRetrieveSchema('$_path/definitions/$k', v, (rhs) => _definitions[k] = rhs));
 
   /// Validate, calculate and set the value of the '$defs' JSON Schema keyword.
-  _setDefs(dynamic value) => (TypeValidators.object(r'$defs', value))
-      .forEach((k, v) => _createOrRetrieveSchema('$_path/\$defs/$k', v, (rhs) => _defs[k] = rhs));
+  _setDefs(dynamic value) => (TypeValidators.object(
+    r'$defs',
+    value,
+  )).forEach((k, v) => _createOrRetrieveSchema('$_path/\$defs/$k', v, (rhs) => _defs[k] = rhs));
 
   /// Validate, calculate and set the value of the 'deprecated' JSON Schema keyword.
   _setDeprecated(dynamic value) => _deprecated = TypeValidators.boolean('deprecated', value);
@@ -2357,9 +2393,10 @@ class JsonSchema {
   /// Validate, calculate and set the value of the '$vocabulary' JSON Schema keyword.
   _setVocabulary(dynamic value) {
     try {
-      _vocabulary = TypeValidators.object(r'$vocabulary', value)
-          .cast<String, bool>()
-          .map<Uri, bool>((key, value) => MapEntry(Uri.parse(key), value));
+      _vocabulary = TypeValidators.object(
+        r'$vocabulary',
+        value,
+      ).cast<String, bool>().map<Uri, bool>((key, value) => MapEntry(Uri.parse(key), value));
     } catch (runtimeException) {
       throw FormatExceptions.error('\$vocabulary must be a map from URI to bool: $value');
     }
@@ -2367,8 +2404,10 @@ class JsonSchema {
 
   _setMetaschemaVocabulary(dynamic value) {
     try {
-      _metaschemaVocabulary =
-          TypeValidators.object(r'$vocabulary', value).cast<String, bool>().map<Uri, bool>((key, required) {
+      _metaschemaVocabulary = TypeValidators.object(r'$vocabulary', value).cast<String, bool>().map<Uri, bool>((
+        key,
+        required,
+      ) {
         // Check to see if the vocabulary is required to validate and if we are able to validate the vocabulary.
         if (required && !(_vocabMaps.containsKey(key.toString()) || _customVocabMap.containsKey(key.toString()))) {
           throw FormatExceptions.error('\$vocabulary $key is required by the schema but is unknown to this validator');
@@ -2460,8 +2499,10 @@ class JsonSchema {
   // --------------------------------------------------------------------------
 
   /// Validate, calculate and set sub-items or properties of the schema that are also [JsonSchema]s.
-  _setProperties(Object value) => (TypeValidators.object('properties', value)).forEach((property, subSchema) =>
-      _createOrRetrieveSchema('$_path/properties/$property', subSchema, (rhs) => _properties[property] = rhs));
+  _setProperties(Object value) => (TypeValidators.object('properties', value)).forEach(
+    (property, subSchema) =>
+        _createOrRetrieveSchema('$_path/properties/$property', subSchema, (rhs) => _properties[property] = rhs),
+  );
 
   /// Validate, calculate and set the value of the 'additionalProperties' JSON Schema keyword.
   _setAdditionalProperties(dynamic value) {
@@ -2481,69 +2522,68 @@ class JsonSchema {
 
   /// Validate, calculate and set the value of the 'dependencies' JSON Schema keyword.
   _setDependencies(Object value) => (TypeValidators.object('dependencies', value)).forEach((k, v) {
-        if (v is Map || v is bool && schemaVersion >= SchemaVersion.draft6) {
-          _createOrRetrieveSchema('$_path/dependencies/$k', v, (rhs) => _schemaDependencies[k] = rhs);
-        } else if (v is List) {
-          // Dependencies must have contents in draft4, but can be empty in draft6 and later
-          if (schemaVersion == SchemaVersion.draft4) {
-            if (v.isEmpty) {
-              throw FormatExceptions.error('property dependencies must be non-empty array');
-            }
-          }
-
-          final Set uniqueDeps = {};
-          for (final propDep in v) {
-            if (propDep is! String) {
-              throw FormatExceptions.string('propertyDependency', v);
-            }
-
-            if (uniqueDeps.contains(propDep)) {
-              throw FormatExceptions.error('property dependencies must be unique: $v');
-            }
-
-            _propertyDependencies.putIfAbsent(k, () => []).add(propDep);
-            uniqueDeps.add(propDep);
-          }
-        } else {
-          throw FormatExceptions.error(
-              'dependency values must be object or array (or boolean in draft6 and later): $v');
+    if (v is Map || v is bool && schemaVersion >= SchemaVersion.draft6) {
+      _createOrRetrieveSchema('$_path/dependencies/$k', v, (rhs) => _schemaDependencies[k] = rhs);
+    } else if (v is List) {
+      // Dependencies must have contents in draft4, but can be empty in draft6 and later
+      if (schemaVersion == SchemaVersion.draft4) {
+        if (v.isEmpty) {
+          throw FormatExceptions.error('property dependencies must be non-empty array');
         }
-      });
+      }
+
+      final Set uniqueDeps = {};
+      for (final propDep in v) {
+        if (propDep is! String) {
+          throw FormatExceptions.string('propertyDependency', v);
+        }
+
+        if (uniqueDeps.contains(propDep)) {
+          throw FormatExceptions.error('property dependencies must be unique: $v');
+        }
+
+        _propertyDependencies.putIfAbsent(k, () => []).add(propDep);
+        uniqueDeps.add(propDep);
+      }
+    } else {
+      throw FormatExceptions.error('dependency values must be object or array (or boolean in draft6 and later): $v');
+    }
+  });
 
   _setDependentSchemas(Object value) => (TypeValidators.object('dependentSchemas', value)).forEach((k, v) {
-        if (v is Map || v is bool && schemaVersion >= SchemaVersion.draft6) {
-          _createOrRetrieveSchema('$_path/dependentSchemas/$k', v, (rhs) => _schemaDependencies[k] = rhs);
-        } else {
-          throw FormatExceptions.error('dependentSchemas values must be object (or boolean in draft6 and later): $v');
-        }
-      });
+    if (v is Map || v is bool && schemaVersion >= SchemaVersion.draft6) {
+      _createOrRetrieveSchema('$_path/dependentSchemas/$k', v, (rhs) => _schemaDependencies[k] = rhs);
+    } else {
+      throw FormatExceptions.error('dependentSchemas values must be object (or boolean in draft6 and later): $v');
+    }
+  });
 
   _setDependentRequired(Object value) => (TypeValidators.object('dependentRequired', value)).forEach((k, v) {
-        if (v is List) {
-          // Dependencies must have contents in draft4, but can be empty in draft6 and later
-          if (schemaVersion == SchemaVersion.draft4) {
-            if (v.isEmpty) {
-              throw FormatExceptions.error('dependentRequired must be non-empty array');
-            }
-          }
-
-          final Set uniqueDeps = {};
-          for (final propDep in v) {
-            if (propDep is! String) {
-              throw FormatExceptions.string('propertyDependency', v);
-            }
-
-            if (uniqueDeps.contains(propDep)) {
-              throw FormatExceptions.error('dependentRequired items must be unique: $v');
-            }
-
-            _propertyDependencies.putIfAbsent(k, () => []).add(propDep);
-            uniqueDeps.add(propDep);
-          }
-        } else {
-          throw FormatExceptions.error('dependentRequired values must an array: $v');
+    if (v is List) {
+      // Dependencies must have contents in draft4, but can be empty in draft6 and later
+      if (schemaVersion == SchemaVersion.draft4) {
+        if (v.isEmpty) {
+          throw FormatExceptions.error('dependentRequired must be non-empty array');
         }
-      });
+      }
+
+      final Set uniqueDeps = {};
+      for (final propDep in v) {
+        if (propDep is! String) {
+          throw FormatExceptions.string('propertyDependency', v);
+        }
+
+        if (uniqueDeps.contains(propDep)) {
+          throw FormatExceptions.error('dependentRequired items must be unique: $v');
+        }
+
+        _propertyDependencies.putIfAbsent(k, () => []).add(propDep);
+        uniqueDeps.add(propDep);
+      }
+    } else {
+      throw FormatExceptions.error('dependentRequired values must an array: $v');
+    }
+  });
 
   /// Validate, calculate and set the value of the 'maxProperties' JSON Schema keyword.
   _setMaxProperties(Object value) => _maxProperties = TypeValidators.nonNegativeInt('maxProperties', value);
@@ -2552,9 +2592,13 @@ class JsonSchema {
   _setMinProperties(Object value) => _minProperties = TypeValidators.nonNegativeInt('minProperties', value);
 
   /// Validate, calculate and set the value of the 'patternProperties' JSON Schema keyword.
-  _setPatternProperties(Object value) =>
-      (TypeValidators.object('patternProperties', value)).forEach((k, v) => _createOrRetrieveSchema(
-          '$_path/patternProperties/$k', v, (rhs) => _patternProperties[RegExp(k, unicode: true)] = rhs));
+  _setPatternProperties(Object value) => (TypeValidators.object('patternProperties', value)).forEach(
+    (k, v) => _createOrRetrieveSchema(
+      '$_path/patternProperties/$k',
+      v,
+      (rhs) => _patternProperties[RegExp(k, unicode: true)] = rhs,
+    ),
+  );
 
   /// Validate, calculate and set the value of the 'required' JSON Schema keyword.
   _setRequired(Object value) =>

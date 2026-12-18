@@ -48,22 +48,34 @@ import '../specification_remotes.dart';
 import '../specification_tests.dart';
 
 void main() {
-  final allDraft4 =
-      specificationTests.entries.where((MapEntry<String, String> entry) => entry.key.startsWith('/draft4'));
-  final allDraft6 =
-      specificationTests.entries.where((MapEntry<String, String> entry) => entry.key.startsWith('/draft6'));
-  final allDraft7 =
-      specificationTests.entries.where((MapEntry<String, String> entry) => entry.key.startsWith('/draft7'));
-  final allDraft2019 =
-      specificationTests.entries.where((MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09'));
-  final draft2019Format = specificationTests.entries
-      .where((MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09/optional/format'));
-  final allDraft2020 =
-      specificationTests.entries.where((MapEntry<String, String> entry) => entry.key.startsWith('/draft2020-12'));
+  final allDraft4 = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft4'),
+  );
+  final allDraft6 = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft6'),
+  );
+  final allDraft7 = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft7'),
+  );
+  final allDraft2019 = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09'),
+  );
+  final draft2019Format = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09/optional/format'),
+  );
+  final allDraft2020 = specificationTests.entries.where(
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft2020-12'),
+  );
 
-  runAllTestsForDraftX(SchemaVersion schemaVersion, Iterable<MapEntry<String, String>> allTests, List<String> skipFiles,
-      List<String> skipTests,
-      {bool isSync = false, bool? validateFormats, RefProvider? refProvider}) {
+  runAllTestsForDraftX(
+    SchemaVersion schemaVersion,
+    Iterable<MapEntry<String, String>> allTests,
+    List<String> skipFiles,
+    List<String> skipTests, {
+    bool isSync = false,
+    bool? validateFormats,
+    RefProvider? refProvider,
+  }) {
     String shortSchemaVersion = schemaVersion.toString();
     if (schemaVersion == SchemaVersion.draft4) {
       shortSchemaVersion = 'draft4';
@@ -110,17 +122,14 @@ void main() {
               final bool? expectedResult = validationTest['valid'];
 
               if (isSync) {
-                final schema = JsonSchema.create(
-                  schemaData,
-                  schemaVersion: schemaVersion,
-                  refProvider: refProvider,
-                );
+                final schema = JsonSchema.create(schemaData, schemaVersion: schemaVersion, refProvider: refProvider);
                 validationResults = schema.validate(instance, validateFormats: validateFormats);
                 expect(validationResults.isValid, expectedResult);
               } else {
                 final checkResultAsync = expectAsync2(checkResult);
-                JsonSchema.createAsync(schemaData, schemaVersion: schemaVersion, refProvider: refProvider)
-                    .then((schema) {
+                JsonSchema.createAsync(schemaData, schemaVersion: schemaVersion, refProvider: refProvider).then((
+                  schema,
+                ) {
                   validationResults = schema.validate(instance, validateFormats: validateFormats);
                   checkResultAsync(validationResults!.errors, expectedResult);
                 });
@@ -148,30 +157,10 @@ void main() {
   });
 
   //Run all tests asynchronously with no ref provider.
-  runAllTestsForDraftX(
-    SchemaVersion.draft4,
-    allDraft4,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft6,
-    allDraft6,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft7,
-    allDraft7,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft2019_09,
-    allDraft2019,
-    draft2019SkippedTestFiles,
-    commonSkippedTests,
-  );
+  runAllTestsForDraftX(SchemaVersion.draft4, allDraft4, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft6, allDraft6, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft7, allDraft7, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft2019_09, allDraft2019, draft2019SkippedTestFiles, commonSkippedTests);
   runAllTestsForDraftX(
     SchemaVersion.draft2019_09,
     draft2019Format,
@@ -179,12 +168,7 @@ void main() {
     commonSkippedTests,
     validateFormats: true,
   );
-  runAllTestsForDraftX(
-    SchemaVersion.draft2020_12,
-    allDraft2020,
-    draft2020SkippedTestFiles,
-    commonSkippedTests,
-  );
+  runAllTestsForDraftX(SchemaVersion.draft2020_12, allDraft2020, draft2020SkippedTestFiles, commonSkippedTests);
 
   // Run all tests synchronously with a sync json provider.
   runAllTestsForDraftX(

@@ -110,7 +110,7 @@ class DefaultValidators {
 
 /// [Hasher] can be replaced with [Object.hash()] once the minimum language version is set to 2.14
 class Hasher {
-// These functions were yanked from Dart 2.14 hashing functions.
+  // These functions were yanked from Dart 2.14 hashing functions.
   static int _combine(int hash, int value) {
     hash = 0x1fffffff & (hash + value);
     hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));

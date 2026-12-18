@@ -46,9 +46,11 @@ void main() {
         // Pull in the official schema, verify description and then ensure
         // that the schema satisfies the schema for schemas.
         final url = version;
-        JsonSchema.createFromUrl(url).then(expectAsync1((schema) {
-          expect(schema.validate(schema.schemaMap).isValid, isTrue);
-        }));
+        JsonSchema.createFromUrl(url).then(
+          expectAsync1((schema) {
+            expect(schema.validate(schema.schemaMap).isValid, isTrue);
+          }),
+        );
       });
     }
   });

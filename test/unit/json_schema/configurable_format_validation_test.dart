@@ -5,14 +5,14 @@ main() {
   test('Should respect configurable format validation', () {
     final schemaDraft7 = JsonSchema.create({
       'properties': {
-        'someKey': {'format': 'email'}
-      }
+        'someKey': {'format': 'email'},
+      },
     }, schemaVersion: SchemaVersion.draft7);
 
     final schemaDraft2019 = JsonSchema.create({
       'properties': {
-        'someKey': {'format': 'email'}
-      }
+        'someKey': {'format': 'email'},
+      },
     }, schemaVersion: SchemaVersion.draft2019_09);
 
     final badlyFormatted = {'someKey': '@@@@@'};

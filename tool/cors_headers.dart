@@ -42,11 +42,9 @@ typedef OriginChecker = bool Function(String origin);
 
 bool originAllowAll(String origin) => true;
 
-OriginChecker originOneOf(List<String> origins) => (origin) => origins.contains(origin);
-Middleware corsHeaders({
-  Map<String, String>? headers,
-  OriginChecker originChecker = originAllowAll,
-}) {
+OriginChecker originOneOf(List<String> origins) =>
+    (origin) => origins.contains(origin);
+Middleware corsHeaders({Map<String, String>? headers, OriginChecker originChecker = originAllowAll}) {
   final headersAll = headers?.map((key, value) => MapEntry(key, [value]));
   return (Handler handler) {
     return (Request request) async {

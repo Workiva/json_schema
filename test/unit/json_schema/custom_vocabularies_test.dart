@@ -43,10 +43,9 @@ import 'package:test/test.dart';
 
 main() {
   var customVocabularies = [
-    CustomVocabulary(
-      Uri.parse("http://localhost:4321/vocab/min-date"),
-      {"minDate": CustomKeyword(_minDateSetter, _validateMinDate)},
-    ),
+    CustomVocabulary(Uri.parse("http://localhost:4321/vocab/min-date"), {
+      "minDate": CustomKeyword(_minDateSetter, _validateMinDate),
+    }),
   ];
   group("Custom Vocabulary Tests", () {
     test('Should process custom vocabularies and validate', () async {
@@ -56,18 +55,19 @@ main() {
           r'$id': 'http://localhost:4321/date-keword-schema',
           'properties': {
             'publishedOn': {'minDate': '2020-12-01'},
-            'baz': {'type': 'string'}
+            'baz': {'type': 'string'},
           },
-          'required': ['baz', 'publishedOn']
+          'required': ['baz', 'publishedOn'],
         },
         schemaVersion: SchemaVersion.draft2020_12,
         customVocabularies: customVocabularies,
       );
 
       expect(
-          // ignore: deprecated_member_use_from_same_package
-          schema.properties['publishedOn']!.customAttributeValidators.keys.contains('minDate'),
-          isTrue);
+        // ignore: deprecated_member_use_from_same_package
+        schema.properties['publishedOn']!.customAttributeValidators.keys.contains('minDate'),
+        isTrue,
+      );
 
       expect(schema.validate({'baz': 'foo', 'publishedOn': '2970-01-01'}).isValid, isTrue);
       expect(schema.validate({'baz': 'foo', 'publishedOn': '1970-01-01'}).isValid, isFalse);
@@ -75,33 +75,32 @@ main() {
 
     test('throws an exception with a bad schema', () async {
       await expectLater(
-          JsonSchema.createAsync(
-            {
-              r'$schema': 'http://localhost:4321/date-keyword-meta-schema.json',
-              r'$id': 'http://localhost:4321/date-keword-schema',
-              'properties': {
-                "publishedOn": {"minDate": 42}
-              }
+        JsonSchema.createAsync(
+          {
+            r'$schema': 'http://localhost:4321/date-keyword-meta-schema.json',
+            r'$id': 'http://localhost:4321/date-keword-schema',
+            'properties': {
+              "publishedOn": {"minDate": 42},
             },
-            schemaVersion: SchemaVersion.draft2020_12,
-            customVocabularies: customVocabularies,
-          ),
-          throwsFormatException);
+          },
+          schemaVersion: SchemaVersion.draft2020_12,
+          customVocabularies: customVocabularies,
+        ),
+        throwsFormatException,
+      );
     });
 
     test('throws an exception with an unknown vocabulary', () async {
       await expectLater(
-          JsonSchema.createAsync(
-            {
-              r'$schema': 'http://localhost:4321/date-keyword-meta-schema.json',
-              r'$id': 'http://localhost:4321/date-keword-schema',
-              'properties': {
-                'publishedOn': {'minDate': '2022-06-21'}
-              }
-            },
-            schemaVersion: SchemaVersion.draft2020_12,
-          ),
-          throwsFormatException);
+        JsonSchema.createAsync({
+          r'$schema': 'http://localhost:4321/date-keyword-meta-schema.json',
+          r'$id': 'http://localhost:4321/date-keword-schema',
+          'properties': {
+            'publishedOn': {'minDate': '2022-06-21'},
+          },
+        }, schemaVersion: SchemaVersion.draft2020_12),
+        throwsFormatException,
+      );
     });
   });
 }

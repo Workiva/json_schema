@@ -50,16 +50,13 @@ main() {
   var customFormats = {'screaming-caps': screamingCapsValidator};
   group("Custom Format Tests", () {
     test('Should process custom formats and validate', () async {
-      final schema = await JsonSchema.createAsync(
-        {
-          r'$schema': 'https://json-schema.org/draft/2020-12/schema',
-          r'$id': 'http://localhost:4321/screaming-caps-format-test',
-          'properties': {
-            'baz': {'type': 'string', 'format': 'screaming-caps'}
-          },
+      final schema = await JsonSchema.createAsync({
+        r'$schema': 'https://json-schema.org/draft/2020-12/schema',
+        r'$id': 'http://localhost:4321/screaming-caps-format-test',
+        'properties': {
+          'baz': {'type': 'string', 'format': 'screaming-caps'},
         },
-        customFormats: customFormats,
-      );
+      }, customFormats: customFormats);
 
       // ignore: deprecated_member_use_from_same_package
       expect(schema.customFormats.keys.contains('screaming-caps'), isTrue);

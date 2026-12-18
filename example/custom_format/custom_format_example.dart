@@ -47,16 +47,13 @@ ValidationContext screamingCapsValidator(ValidationContext context, String insta
 
 main() {
   var customFormats = {'screaming-caps': screamingCapsValidator};
-  final schema = JsonSchema.create(
-    {
-      r'$schema': 'https://json-schema.org/draft/2020-12/schema',
-      r'$id': 'http://localhost:4321/screaming-caps-format-test',
-      'properties': {
-        'baz': {'type': 'string', 'format': 'screaming-caps'}
-      },
+  final schema = JsonSchema.create({
+    r'$schema': 'https://json-schema.org/draft/2020-12/schema',
+    r'$id': 'http://localhost:4321/screaming-caps-format-test',
+    'properties': {
+      'baz': {'type': 'string', 'format': 'screaming-caps'},
     },
-    customFormats: customFormats,
-  );
+  }, customFormats: customFormats);
 
   print(schema.validate({'baz': 'DO IT NOW'}, validateFormats: true).isValid);
   print(schema.validate({'baz': 'do it'}, validateFormats: true).isValid);

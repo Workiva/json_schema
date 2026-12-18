@@ -580,7 +580,8 @@ class JsonSchemaDefinitions {
 }
   ''';
 
-  static final String draft2019_09 = r'''{
+  static final String draft2019_09 =
+      r'''{
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "$id": "https://json-schema.org/draft/2019-09/schema",
     "$vocabulary": {
@@ -632,7 +633,8 @@ class JsonSchemaDefinitions {
 }
   ''';
 
-  static String draft2020_12 = r'''{
+  static String draft2020_12 =
+      r'''{
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://json-schema.org/draft/2020-12/schema",
     "$vocabulary": {
@@ -1310,14 +1312,7 @@ class SupportedVocabularies {
   static final formatAnnotation2020 = Uri.parse("https://json-schema.org/draft/2020-12/vocab/format-annotation");
   static final content2020 = Uri.parse("https://json-schema.org/draft/2020-12/vocab/content");
 
-  static final all2019 = {
-    core2019,
-    applicator2019,
-    validation2019,
-    metadata2019,
-    format2019,
-    content2019,
-  };
+  static final all2019 = {core2019, applicator2019, validation2019, metadata2019, format2019, content2019};
 
   static final all2020 = {
     core2020,

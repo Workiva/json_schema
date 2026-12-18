@@ -3,6 +3,7 @@
 // (one up from here). The `gen-fixtures` command in the Makefile will do the right thing.
 
 import 'dart:io';
+
 import 'package:collection/collection.dart' show IterableExtension;
 
 final String remotesDirectory = 'test/JSON-Schema-Test-Suite/remotes';
@@ -36,7 +37,8 @@ bool generateFileMapFromDirectory(
   final generatedFile = File(outputFile);
   final String oldGeneratedContents = generatedFile.readAsStringSync();
 
-  final fileContents = '''
+  final fileContents =
+      '''
 // GENERATED CODE - DO NOT MODIFY BY HAND
 Map<String, $rootType> $variableName = {
   ${_generateRemoteEntries(schemaFiles, skipFiles: skipFiles)}
@@ -44,12 +46,23 @@ Map<String, $rootType> $variableName = {
 ''';
 
   generatedFile.writeAsStringSync(fileContents);
-  return oldGeneratedContents != fileContents;
+
+  // Format the output the same way CI does, so the generated files are stable under `dart format`.
+  final formatResult = Process.runSync('dart', ['format', '--line-length=120', outputFile]);
+  if (formatResult.exitCode != 0) {
+    stderr.write(formatResult.stderr);
+    exit(formatResult.exitCode);
+  }
+
+  return oldGeneratedContents != generatedFile.readAsStringSync();
 }
 
 // Schema File map entry generator.
-String _generateRemoteEntries(Map<String, String> schemaFiles,
-    {List<String> skipFiles = const [], String fileType = 'String'}) {
+String _generateRemoteEntries(
+  Map<String, String> schemaFiles, {
+  List<String> skipFiles = const [],
+  String fileType = 'String',
+}) {
   final List<String> entries = [];
   bool isFirst = true;
   schemaFiles.forEach((String path, String fileContents) {
@@ -69,9 +82,11 @@ String _generateRemoteEntries(Map<String, String> schemaFiles,
 List<File> _jsonFiles(String rootDir) {
   final dir = Directory(rootDir);
 
-  List<File> files = List<File>.from(dir.listSync(recursive: true).where((f) {
-    return f is File && f.path.endsWith('.json');
-  }));
+  List<File> files = List<File>.from(
+    dir.listSync(recursive: true).where((f) {
+      return f is File && f.path.endsWith('.json');
+    }),
+  );
 
   return files..sort((f1, f2) => f1.path.compareTo(f2.path));
 }

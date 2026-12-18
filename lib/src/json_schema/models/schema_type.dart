@@ -77,7 +77,7 @@ class SchemaType implements Comparable<SchemaType> {
       number: 'number',
       nullValue: 'null',
       object: 'object',
-      string: 'string'
+      string: 'string',
     };
 
     return typeToStringMap[this]!;

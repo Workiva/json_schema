@@ -10,19 +10,21 @@ void main() {
     test('create with Map literal succeeds', () {
       final schema = JsonSchema.create({
         'properties': {
-          'multiple': {'multipleOf': 2}
-        }
+          'multiple': {'multipleOf': 2},
+        },
       });
       final results = schema.validate({'multiple': 2});
       expect(results.errors.length, 0);
     });
 
     test('create with generic Map succeeds', () {
-      final schema = JsonSchema.create(Map.from({
-        'properties': {
-          'multiple': {'multipleOf': 2}
-        }
-      }));
+      final schema = JsonSchema.create(
+        Map.from({
+          'properties': {
+            'multiple': {'multipleOf': 2},
+          },
+        }),
+      );
       final results = schema.validate({'multiple': 2});
       expect(results.errors.length, 0);
     });
@@ -34,7 +36,7 @@ void main() {
           'someKey': Map.from({
             'properties': {
               'multiple': {'multipleOf': 2},
-            }
+            },
           }),
         },
       });
@@ -46,21 +48,25 @@ void main() {
     });
 
     test('create with typed Map succeeds', () {
-      final schema = JsonSchema.create(LinkedHashMap<String, dynamic>.from({
-        'properties': {
-          'multiple': {'multipleOf': 2}
-        }
-      }));
+      final schema = JsonSchema.create(
+        LinkedHashMap<String, dynamic>.from({
+          'properties': {
+            'multiple': {'multipleOf': 2},
+          },
+        }),
+      );
       final results = schema.validate({'multiple': 2});
       expect(results.errors.length, 0);
     });
 
     test('create with Unmodifiable Map succeeds', () {
-      final schema = JsonSchema.create(Map.unmodifiable({
-        'properties': {
-          'multiple': {'multipleOf': 2}
-        }
-      }));
+      final schema = JsonSchema.create(
+        Map.unmodifiable({
+          'properties': {
+            'multiple': {'multipleOf': 2},
+          },
+        }),
+      );
       final results = schema.validate({'multiple': 2});
       expect(results.errors.length, 0);
     });

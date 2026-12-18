@@ -47,17 +47,11 @@ class RefProvider<T> {
   RefProvider(this.provide, this.isSync);
 
   static RefProvider async(AsyncJsonProvider provider) {
-    return RefProvider<AsyncJsonProvider>(
-      provider,
-      false,
-    );
+    return RefProvider<AsyncJsonProvider>(provider, false);
   }
 
   static RefProvider sync(SyncJsonProvider provider) {
-    return RefProvider<SyncJsonProvider>(
-      provider,
-      true,
-    );
+    return RefProvider<SyncJsonProvider>(provider, true);
   }
 
   final bool isSync;

@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -54,14 +55,12 @@ main() async {
     "properties": {
       "name": {"type": "string"},
       "latitude": {"type": "number", "minimum": -90, "maximum": 90},
-      "longitude": {"type": "number", "minimum": -180, "maximum": 180}
-    }
+      "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+    },
   };
 
   final RefProvider refProvider = RefProvider.async((String ref) async {
-    final Map references = {
-      'https://example.com/geographical-location.schema.json': referencedSchema,
-    };
+    final Map references = {'https://example.com/geographical-location.schema.json': referencedSchema};
 
     if (references.containsKey(ref)) {
       // Silly example that adds a 1 second delay.
@@ -76,33 +75,17 @@ main() async {
 
   final schema = await JsonSchema.createAsync({
     'type': 'array',
-    'items': {r'$ref': 'https://example.com/geographical-location.schema.json'}
+    'items': {r'$ref': 'https://example.com/geographical-location.schema.json'},
   }, refProvider: refProvider);
 
   final workivaLocations = [
-    {
-      'name': 'Ames',
-      'latitude': 41.9956731,
-      'longitude': -93.6403663,
-    },
-    {
-      'name': 'Scottsdale',
-      'latitude': 33.4634707,
-      'longitude': -111.9266617,
-    }
+    {'name': 'Ames', 'latitude': 41.9956731, 'longitude': -93.6403663},
+    {'name': 'Scottsdale', 'latitude': 33.4634707, 'longitude': -111.9266617},
   ];
 
   final badLocations = [
-    {
-      'name': 'Bad Badlands',
-      'latitude': 181,
-      'longitude': 92,
-    },
-    {
-      'name': 'Nowhereville',
-      'latitude': -2000,
-      'longitude': 7836,
-    }
+    {'name': 'Bad Badlands', 'latitude': 181, 'longitude': 92},
+    {'name': 'Nowhereville', 'latitude': -2000, 'longitude': 7836},
   ];
 
   print('${json.encode(workivaLocations)} => ${schema.validate(workivaLocations)}');

@@ -76,10 +76,12 @@ class Validator {
 
   /// A private constructor for recursive validations.
   /// [inEvaluatedItemsContext] and [inEvaluatedPropertiesContext] are used to pass in the parents context state.
-  Validator._(this._rootSchema,
-      {List<bool>? inEvaluatedItemsContext,
-      bool inEvaluatedPropertiesContext = false,
-      Map<JsonSchema, JsonSchema>? initialDynamicParents}) {
+  Validator._(
+    this._rootSchema, {
+    List<bool>? inEvaluatedItemsContext,
+    bool inEvaluatedPropertiesContext = false,
+    Map<JsonSchema, JsonSchema>? initialDynamicParents,
+  }) {
     if (inEvaluatedItemsContext != null) {
       _pushEvaluatedItemsContext(inEvaluatedItemsContext.length);
     }
@@ -120,14 +122,17 @@ class Validator {
   get _evaluatedProperties => _evaluatedPropertiesContext.isNotEmpty ? _evaluatedPropertiesContext.last : <Instance>{};
 
   @Deprecated('4.0, to be removed in 5.0, use validate() instead.')
-  ValidationResults? validateWithResults(dynamic instance,
-          {bool reportMultipleErrors = false, bool parseJson = false, bool? validateFormats}) =>
-      validate(
-        instance,
-        reportMultipleErrors: reportMultipleErrors,
-        parseJson: parseJson,
-        validateFormats: validateFormats,
-      );
+  ValidationResults? validateWithResults(
+    dynamic instance, {
+    bool reportMultipleErrors = false,
+    bool parseJson = false,
+    bool? validateFormats,
+  }) => validate(
+    instance,
+    reportMultipleErrors: reportMultipleErrors,
+    parseJson: parseJson,
+    validateFormats: validateFormats,
+  );
 
   /// Validate the [instance] against the `Validator`'s `JsonSchema`
   ValidationResults validate(
@@ -722,8 +727,11 @@ class Validator {
     /// If the [JsonSchema] is a bool, always return this value.
     if (schema.schemaBool != null) {
       if (schema.schemaBool == false) {
-        _err('schema is a boolean == false, this schema will never validate. Instance: $instance', instance.path,
-            schema.path!);
+        _err(
+          'schema is a boolean == false, this schema will never validate. Instance: $instance',
+          instance.path,
+          schema.path!,
+        );
       }
       return;
     }
@@ -762,15 +770,21 @@ class Validator {
         // Bail out early if no "then" is specified.
         if (schema.thenSchema == null) return true;
         if (!_validateAndCaptureEvaluations(schema.thenSchema, instance)) {
-          _err('${schema.path}/then: then violated ($instance, ${schema.thenSchema})', instance.path,
-              '${schema.path!}/then');
+          _err(
+            '${schema.path}/then: then violated ($instance, ${schema.thenSchema})',
+            instance.path,
+            '${schema.path!}/then',
+          );
         }
       } else {
         // Bail out early if no "else" is specified.
         if (schema.elseSchema == null) return true;
         if (!_validateAndCaptureEvaluations(schema.elseSchema, instance)) {
-          _err('${schema.path}/else: else violated ($instance, ${schema.elseSchema})', instance.path,
-              '${schema.path!}/else');
+          _err(
+            '${schema.path}/else: else violated ($instance, ${schema.elseSchema})',
+            instance.path,
+            '${schema.path!}/else',
+          );
         }
       }
       // Return early since we recursively call _validate in these cases.

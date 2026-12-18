@@ -45,8 +45,10 @@ DefaultValidators get defaultValidators => _defaultValidators ?? DefaultValidato
 // ignore: deprecated_member_use_from_same_package
 set defaultValidators(DefaultValidators? defaultValidators) {
   if (defaultValidators == null) {
-    throw ArgumentError('json_schema: default validators '
-        'implementation must not be null.');
+    throw ArgumentError(
+      'json_schema: default validators '
+      'implementation must not be null.',
+    );
   }
   _defaultValidators = defaultValidators;
 }

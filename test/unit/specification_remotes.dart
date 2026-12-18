@@ -217,5 +217,5 @@ Map<String, String> specificationRemotes = {
         }
     }
 }
-"""
+""",
 };

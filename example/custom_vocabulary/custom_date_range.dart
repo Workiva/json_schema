@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // Copyright 2013-2022 Workiva Inc.
 //
 // Licensed under the Boost Software License (the "License");
@@ -46,10 +47,7 @@ main() async {
   var customVocabulary = CustomVocabulary(
     // Name of the vocabulary.
     Uri.parse("http://localhost/vocab/date-range"),
-    {
-      'minDate': CustomKeyword(_dateSetter, _validateMinDate),
-      'maxDate': CustomKeyword(_dateSetter, _validateMaxDate),
-    },
+    {'minDate': CustomKeyword(_dateSetter, _validateMinDate), 'maxDate': CustomKeyword(_dateSetter, _validateMaxDate)},
   );
   var schema = await JsonSchema.createFromUrl(
     schemaUrl,

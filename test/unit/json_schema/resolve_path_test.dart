@@ -12,19 +12,19 @@ main() {
           'properties': {
             'deeper': {'const': 'deeper in the schema'},
           },
-          '\$ref': '#/\$defs/b'
+          '\$ref': '#/\$defs/b',
         },
-        'b': {'const': 'b in not resolved'}
+        'b': {'const': 'b in not resolved'},
       },
       'properties': {
         'foo': {'\$ref': '#/\$defs/a'},
         'baz': {
           '\$ref': '#a_anchor',
           'properties': {
-            'findMe': {'const': 'is found'}
-          }
-        }
-      }
+            'findMe': {'const': 'is found'},
+          },
+        },
+      },
     }, schemaVersion: SchemaVersion.draft2020_12);
   });
   group('Resolve path', () {
@@ -53,15 +53,15 @@ main() {
       final testSchema = await JsonSchema.createAsync({
         "\$ref": "#/\$defs/objectX",
         "properties": {
-          "a": {"minimum": 1, "maximum": 2}
+          "a": {"minimum": 1, "maximum": 2},
         },
         "\$defs": {
           "objectX": {
             "properties": {
-              "a": {"type": "string"}
-            }
-          }
-        }
+              "a": {"type": "string"},
+            },
+          },
+        },
       });
       expect(() => testSchema.resolvePath(Uri.parse('#/properties/a')), throwsException);
     });
@@ -71,17 +71,17 @@ main() {
         "\$defs": {
           "a": {"type": "integer"},
           "b": {"\$ref": "#/\$defs/a"},
-          "c": {"\$ref": "#/\$defs/b"}
+          "c": {"\$ref": "#/\$defs/b"},
         },
         "properties": {
           "Q": {
             "type": "object",
             "\$ref": "#/\$defs/c",
             "properties": {
-              "a": {"type": "string"}
-            }
-          }
-        }
+              "a": {"type": "string"},
+            },
+          },
+        },
       }, schemaVersion: SchemaVersion.draft2020_12);
       expect(() => schema.resolvePath(Uri.parse('#/properties/Q/a')), throwsException);
     });

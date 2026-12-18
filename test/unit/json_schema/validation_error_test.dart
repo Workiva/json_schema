@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 
 JsonSchema createObjectSchema(Map<String, dynamic> nestedSchema) {
   return JsonSchema.create({
-    'properties': {'someKey': nestedSchema}
+    'properties': {'someKey': nestedSchema},
   });
 }
 
@@ -24,7 +24,7 @@ void main() {
 
     test('boolean false in object', () {
       final schema = JsonSchema.create({
-        'properties': {'someKey': false}
+        'properties': {'someKey': false},
       });
       final errors = schema.validate({'someKey': 1}).errors;
 
@@ -56,7 +56,7 @@ void main() {
 
     test('enum', () {
       final schema = createObjectSchema({
-        'enum': [1, 2, 3]
+        'enum': [1, 2, 3],
       });
       final errors = schema.validate({'someKey': 4}).errors;
 
@@ -100,18 +100,15 @@ void main() {
     group('number', () {
       final schema = createObjectSchema({
         'properties': {
-          'nonexclusive': {
-            'maximum': 5.0,
-            'minimum': 3.0,
-          },
+          'nonexclusive': {'maximum': 5.0, 'minimum': 3.0},
           'exclusive': {'exclusiveMaximum': 5.0, 'exclusiveMinimum': 3.0},
-          'multiple': {'multipleOf': 2}
-        }
+          'multiple': {'multipleOf': 2},
+        },
       });
 
       test('maximum', () {
         final errors = schema.validate({
-          'someKey': {'nonexclusive': 5.1}
+          'someKey': {'nonexclusive': 5.1},
         }).errors;
 
         expect(errors.length, 1);
@@ -122,7 +119,7 @@ void main() {
 
       test('minimum', () {
         final errors = schema.validate({
-          'someKey': {'nonexclusive': 2.9}
+          'someKey': {'nonexclusive': 2.9},
         }).errors;
 
         expect(errors.length, 1);
@@ -133,7 +130,7 @@ void main() {
 
       test('exclusiveMaximum', () {
         final errors = schema.validate({
-          'someKey': {'exclusive': 5.0}
+          'someKey': {'exclusive': 5.0},
         }).errors;
 
         expect(errors.length, 1);
@@ -144,7 +141,7 @@ void main() {
 
       test('exclusiveMinimum', () {
         final errors = schema.validate({
-          'someKey': {'exclusive': 3.0}
+          'someKey': {'exclusive': 3.0},
         }).errors;
 
         expect(errors.length, 1);
@@ -155,7 +152,7 @@ void main() {
 
       test('multipleOf', () {
         final errors = schema.validate({
-          'someKey': {'multiple': 7}
+          'someKey': {'multiple': 7},
         }).errors;
 
         expect(errors.length, 1);
@@ -167,10 +164,10 @@ void main() {
 
     test('items with the same schema', () {
       final schema = createObjectSchema({
-        'items': {'type': 'integer'}
+        'items': {'type': 'integer'},
       });
       final errors = schema.validate({
-        'someKey': [1, 2, 'foo']
+        'someKey': [1, 2, 'foo'],
       }).errors;
 
       expect(errors.length, 1);
@@ -183,11 +180,11 @@ void main() {
       final schema = createObjectSchema({
         'items': [
           {'type': 'integer'},
-          {'type': 'string'}
-        ]
+          {'type': 'string'},
+        ],
       });
       final errors = schema.validate({
-        'someKey': ['foo', 'bar']
+        'someKey': ['foo', 'bar'],
       }).errors;
 
       expect(errors.length, 1);
@@ -200,12 +197,12 @@ void main() {
       final schema = createObjectSchema({
         'items': [
           {'type': 'string'},
-          {'type': 'string'}
+          {'type': 'string'},
         ],
-        'additionalItems': {'type': 'integer'}
+        'additionalItems': {'type': 'integer'},
       });
       final errors = schema.validate({
-        'someKey': ['foo', 'bar', 'baz']
+        'someKey': ['foo', 'bar', 'baz'],
       }).errors;
 
       expect(errors.length, 1);
@@ -218,12 +215,12 @@ void main() {
       final schema = createObjectSchema({
         'items': [
           {'type': 'string'},
-          {'type': 'string'}
+          {'type': 'string'},
         ],
-        'additionalItems': false
+        'additionalItems': false,
       });
       final errors = schema.validate({
-        'someKey': ['foo', 'bar', 'baz']
+        'someKey': ['foo', 'bar', 'baz'],
       }).errors;
 
       expect(errors.length, 1);
@@ -236,8 +233,8 @@ void main() {
       final schema = createObjectSchema({
         "allOf": [
           {"type": "string"},
-          {"maxLength": 5}
-        ]
+          {"maxLength": 5},
+        ],
       });
 
       final errors = schema.validate({'someKey': 'a long string'}).errors;
@@ -251,27 +248,27 @@ void main() {
     test('allOf with an additional base schema', () {
       final schema = createObjectSchema({
         "properties": {
-          "bar": {"type": "integer"}
+          "bar": {"type": "integer"},
         },
         "required": ["bar"],
         "allOf": [
           {
             "properties": {
-              "foo": {"type": "string"}
+              "foo": {"type": "string"},
             },
-            "required": ["foo"]
+            "required": ["foo"],
           },
           {
             "properties": {
-              "baz": {"type": "null"}
+              "baz": {"type": "null"},
             },
-            "required": ["baz"]
-          }
-        ]
+            "required": ["baz"],
+          },
+        ],
       });
 
       final errors = schema.validate({
-        'someKey': {'foo': 'string', 'bar': 1}
+        'someKey': {'foo': 'string', 'bar': 1},
       }).errors;
 
       expect(errors.length, 1);
@@ -284,8 +281,8 @@ void main() {
       final schema = createObjectSchema({
         "anyOf": [
           {"type": "integer"},
-          {"minimum": 2}
-        ]
+          {"minimum": 2},
+        ],
       });
 
       final errors = schema.validate({'someKey': 1.5}).errors;
@@ -300,8 +297,8 @@ void main() {
       final schema = createObjectSchema({
         "oneOf": [
           {"type": "integer"},
-          {"minimum": 2}
-        ]
+          {"minimum": 2},
+        ],
       });
 
       final errors = schema.validate({'someKey': 3}).errors;
@@ -314,7 +311,7 @@ void main() {
 
     test('not', () {
       final schema = createObjectSchema({
-        "not": {"type": "integer"}
+        "not": {"type": "integer"},
       });
 
       final errors = schema.validate({'someKey': 3}).errors;
@@ -435,7 +432,7 @@ void main() {
     test('Object minProperties', () {
       final schema = createObjectSchema({'minProperties': 2});
       final errors = schema.validate({
-        'someKey': {'foo': 'bar'}
+        'someKey': {'foo': 'bar'},
       }).errors;
 
       expect(errors.length, 1);
@@ -447,7 +444,7 @@ void main() {
     test('Object maxProperties', () {
       final schema = createObjectSchema({'maxProperties': 1});
       final errors = schema.validate({
-        'someKey': {'foo': 1, 'bar': 2}
+        'someKey': {'foo': 1, 'bar': 2},
       }).errors;
 
       expect(errors.length, 1);
@@ -460,12 +457,12 @@ void main() {
       final schema = createObjectSchema({
         'properties': {
           'foo': {'type': 'string'},
-          'bar': {'type': 'string'}
+          'bar': {'type': 'string'},
         },
-        'required': ['foo', 'bar']
+        'required': ['foo', 'bar'],
       });
       final errors = schema.validate({
-        'someKey': {'foo': 'a'}
+        'someKey': {'foo': 'a'},
       }).errors;
 
       // Error for the root object instance path.
@@ -483,10 +480,10 @@ void main() {
       final schema = createObjectSchema({
         'patternProperties': {
           'f.*o': {'type': 'integer'},
-        }
+        },
       });
       final errors = schema.validate({
-        'someKey': {'foooooooo': 'a'}
+        'someKey': {'foooooooo': 'a'},
       }).errors;
 
       expect(errors.length, 1);
@@ -497,9 +494,7 @@ void main() {
 
     test('Object propertyNames', () {
       final schema = createObjectSchema({
-        'propertyNames': {
-          'maxLength': 7,
-        }
+        'propertyNames': {'maxLength': 7},
       });
       final errors = schema.validate({
         'someKey': {
@@ -507,7 +502,7 @@ void main() {
           'foobar': true,
           // property name "foobarbar" is longer maxLength of 7
           'foobarbar': true,
-        }
+        },
       }).errors;
 
       expect(errors.length, 1);
@@ -520,12 +515,12 @@ void main() {
       final schema = createObjectSchema({
         'properties': {
           'foo': {'type': 'string'},
-          'bar': {'type': 'string'}
+          'bar': {'type': 'string'},
         },
-        'additionalProperties': false
+        'additionalProperties': false,
       });
       final errors = schema.validate({
-        'someKey': {'foo': 'a', 'bar': 'b', 'baz': 'c'}
+        'someKey': {'foo': 'a', 'bar': 'b', 'baz': 'c'},
       }).errors;
 
       expect(errors.length, 1);
@@ -538,12 +533,12 @@ void main() {
       final schema = createObjectSchema({
         'properties': {
           'foo': {'type': 'string'},
-          'bar': {'type': 'string'}
+          'bar': {'type': 'string'},
         },
-        'additionalProperties': {'type': 'string'}
+        'additionalProperties': {'type': 'string'},
       });
       final errors = schema.validate({
-        'someKey': {'foo': 'a', 'bar': 'b', 'baz': 3}
+        'someKey': {'foo': 'a', 'bar': 'b', 'baz': 3},
       }).errors;
 
       expect(errors.length, 1);
@@ -555,11 +550,11 @@ void main() {
     test('Object with property dependencies', () {
       final schema = createObjectSchema({
         'dependencies': {
-          'bar': ['foo']
-        }
+          'bar': ['foo'],
+        },
       });
       final errors = schema.validate({
-        'someKey': {'bar': 'b'}
+        'someKey': {'bar': 'b'},
       }).errors;
 
       expect(errors.length, 1);
@@ -574,13 +569,13 @@ void main() {
           "bar": {
             "properties": {
               "foo": {"type": "integer"},
-              "bar": {"type": "integer"}
-            }
-          }
-        }
+              "bar": {"type": "integer"},
+            },
+          },
+        },
       });
       final errors = schema.validate({
-        'someKey': {"foo": 2, "bar": "quux"}
+        'someKey': {"foo": 2, "bar": "quux"},
       }).errors;
 
       expect(errors.length, 1);
@@ -593,9 +588,9 @@ void main() {
       final schema = JsonSchema.create({
         "properties": {
           "foo": {"type": "string"},
-          "bar": {"type": "integer"}
+          "bar": {"type": "integer"},
         },
-        "required": ["foo"]
+        "required": ["foo"],
       });
 
       test('with an instance path should include the path', () {
@@ -621,14 +616,14 @@ void main() {
           'maxLength': {'\$ref': 'http://localhost/destination.json'},
           'stringArray': {
             'type': 'array',
-            'items': {'type': 'string'}
+            'items': {'type': 'string'},
           },
-        }
+        },
       };
 
       final RefProvider syncRefProvider = RefProvider.sync((String ref) {
         final refs = {
-          'http://localhost/destination.json': {'maxLength': 2}
+          'http://localhost/destination.json': {'maxLength': 2},
         };
 
         return refs[ref];
