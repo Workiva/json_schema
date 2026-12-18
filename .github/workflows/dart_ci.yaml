@@ -39,6 +39,3 @@ jobs:
       - name: Publish - dry run
         if: ${{ matrix.sdk == 'stable' }}
         run: dart pub publish --dry-run --skip-validation
-      # TODO: 'dart fix' no longer applies the lib/fix_data.yaml transforms on Dart 3.13; investigate and re-enable.
-      # - name: Test 'dart fix'
-      #   run: dart fix --compare-to-golden test_fixes/
