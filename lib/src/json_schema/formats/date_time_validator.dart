@@ -1,9 +1,6 @@
 import 'package:json_schema/src/json_schema/models/validation_context.dart';
 
-ValidationContext defaultDateTimeValidator(
-  ValidationContext context,
-  String instanceData,
-) {
+ValidationContext defaultDateTimeValidator(ValidationContext context, String instanceData) {
   try {
     DateTime.parse(instanceData);
   } catch (e) {

@@ -119,9 +119,7 @@ class Validator {
 
   final Set<InstanceRefPair> _refsEncountered = {};
 
-  get _evaluatedProperties => _evaluatedPropertiesContext.isNotEmpty
-      ? _evaluatedPropertiesContext.last
-      : <Instance>{};
+  get _evaluatedProperties => _evaluatedPropertiesContext.isNotEmpty ? _evaluatedPropertiesContext.last : <Instance>{};
 
   @Deprecated('4.0, to be removed in 5.0, use validate() instead.')
   ValidationResults? validateWithResults(
@@ -150,17 +148,14 @@ class Validator {
     // Reference: https://json-schema.org/draft/2019-09/release-notes.html#format-vocabulary
     // By default, formats are validated on a best-effort basis from draft4 through draft7.
     // Starting with Draft 2019-09, formats shouldn't be validated by default.
-    _validateFormats =
-        validateFormats ?? rootSchema.schemaVersion <= SchemaVersion.draft7;
+    _validateFormats = validateFormats ?? rootSchema.schemaVersion <= SchemaVersion.draft7;
 
     dynamic data = instance;
     if (parseJson && instance is String) {
       try {
         data = json.decode(instance);
       } catch (e) {
-        throw ArgumentError(
-          'JSON instance provided to validate is not valid JSON.',
-        );
+        throw ArgumentError('JSON instance provided to validate is not valid JSON.');
       }
     }
     if (data is! Instance) {
@@ -185,20 +180,14 @@ class Validator {
     return ValidationResults(_errors, _warnings);
   }
 
-  static bool _typeMatch(
-    SchemaType? type,
-    JsonSchema schema,
-    dynamic instance,
-  ) {
+  static bool _typeMatch(SchemaType? type, JsonSchema schema, dynamic instance) {
     if (type == SchemaType.object) {
       return instance is Map;
     } else if (type == SchemaType.string) {
       return instance is String;
     } else if (type == SchemaType.integer) {
       return instance is int ||
-          (schema.schemaVersion >= SchemaVersion.draft6 &&
-              instance is num &&
-              instance.remainder(1) == 0);
+          (schema.schemaVersion >= SchemaVersion.draft6 && instance is num && instance.remainder(1) == 0);
     } else if (type == SchemaType.number) {
       return instance is num;
     } else if (type == SchemaType.array) {
@@ -220,11 +209,7 @@ class Validator {
 
     if (exclusiveMaximum != null) {
       if (n! >= exclusiveMaximum) {
-        _err(
-          'exclusiveMaximum exceeded ($n >= $exclusiveMaximum)',
-          instance.path,
-          schema.path!,
-        );
+        _err('exclusiveMaximum exceeded ($n >= $exclusiveMaximum)', instance.path, schema.path!);
       }
     } else if (maximum != null) {
       if (n! > maximum) {
@@ -234,11 +219,7 @@ class Validator {
 
     if (exclusiveMinimum != null) {
       if (n! <= exclusiveMinimum) {
-        _err(
-          'exclusiveMinimum violated ($n <= $exclusiveMinimum)',
-          instance.path,
-          schema.path!,
-        );
+        _err('exclusiveMinimum violated ($n <= $exclusiveMinimum)', instance.path, schema.path!);
       }
     } else if (minimum != null) {
       if (n! < minimum) {
@@ -250,26 +231,14 @@ class Validator {
     if (multipleOf != null) {
       if (multipleOf is int && n is int) {
         if (0 != n % multipleOf) {
-          _err(
-            'multipleOf violated ($n % $multipleOf)',
-            instance.path,
-            schema.path!,
-          );
+          _err('multipleOf violated ($n % $multipleOf)', instance.path, schema.path!);
         }
       } else {
         final double result = n! / multipleOf;
         if (result == double.infinity) {
-          _err(
-            'multipleOf violated ($n % $multipleOf)',
-            instance.path,
-            schema.path!,
-          );
+          _err('multipleOf violated ($n % $multipleOf)', instance.path, schema.path!);
         } else if (result.truncate() != result) {
-          _err(
-            'multipleOf violated ($n % $multipleOf)',
-            instance.path,
-            schema.path!,
-          );
+          _err('multipleOf violated ($n % $multipleOf)', instance.path, schema.path!);
         }
       }
     }
@@ -279,18 +248,13 @@ class Validator {
     final typeList = schema.typeList;
     if (typeList != null && typeList.isNotEmpty) {
       if (!typeList.any((type) => _typeMatch(type, schema, instance.data))) {
-        _err(
-          'type: wanted $typeList got $instance',
-          instance.path,
-          schema.path!,
-        );
+        _err('type: wanted $typeList got $instance', instance.path, schema.path!);
       }
     }
   }
 
   void _constValidation(JsonSchema schema, dynamic instance) {
-    if (schema.hasConst &&
-        !DeepCollectionEquality().equals(instance.data, schema.constValue)) {
+    if (schema.hasConst && !DeepCollectionEquality().equals(instance.data, schema.constValue)) {
       _err('const violated $instance', instance.path, schema.path!);
     }
   }
@@ -299,9 +263,7 @@ class Validator {
     final enumValues = schema.enumValues;
     if (enumValues?.isNotEmpty == true) {
       try {
-        enumValues!.singleWhere(
-          (v) => DeepCollectionEquality().equals(instance.data, v),
-        );
+        enumValues!.singleWhere((v) => DeepCollectionEquality().equals(instance.data, v));
       } on StateError {
         _err('enum violated $instance', instance.path, schema.path!);
       }
@@ -315,13 +277,7 @@ class Validator {
   }
 
   void _validateCustomSetAttributes(JsonSchema schema, Instance instance) {
-    final context = ConcreteValidationContext(
-      instance.path,
-      schema.path!,
-      _err,
-      _warn,
-      schema.schemaVersion,
-    );
+    final context = ConcreteValidationContext(instance.path, schema.path!, _err, _warn, schema.schemaVersion);
     // ignore: deprecated_member_use_from_same_package
     schema.customAttributeValidators.forEach((keyword, validator) {
       // ignore: unused_local_variable
@@ -334,25 +290,13 @@ class Validator {
     final minLength = schema.minLength;
     final maxLength = schema.maxLength;
     if (maxLength is int && actual > maxLength) {
-      _err(
-        'maxLength exceeded ($instance vs $maxLength)',
-        instance.path,
-        schema.path!,
-      );
+      _err('maxLength exceeded ($instance vs $maxLength)', instance.path, schema.path!);
     } else if (minLength is int && actual < minLength) {
-      _err(
-        'minLength violated ($instance vs $minLength)',
-        instance.path,
-        schema.path!,
-      );
+      _err('minLength violated ($instance vs $minLength)', instance.path, schema.path!);
     }
     final pattern = schema.pattern;
     if (pattern != null && !pattern.hasMatch(instance.data)) {
-      _err(
-        'pattern violated ($instance vs $pattern)',
-        instance.path,
-        schema.path!,
-      );
+      _err('pattern violated ($instance vs $pattern)', instance.path, schema.path!);
     }
   }
 
@@ -362,10 +306,7 @@ class Validator {
     if (schema.prefixItems != null) {
       var items = schema.prefixItems;
       for (int i = 0; i < end; i++) {
-        final itemInstance = Instance(
-          instance.data[i],
-          path: '${instance.path}/$i',
-        );
+        final itemInstance = Instance(instance.data[i], path: '${instance.path}/$i');
         _validate(items![i], itemInstance);
         _setItemAsEvaluated(i);
       }
@@ -373,10 +314,7 @@ class Validator {
 
     if (schema.items != null) {
       for (int i = end; i < actual; i++) {
-        final itemInstance = Instance(
-          instance.data[i],
-          path: '${instance.path}/$i',
-        );
+        final itemInstance = Instance(instance.data[i], path: '${instance.path}/$i');
         _validate(schema.items!, itemInstance);
         _setItemAsEvaluated(i);
       }
@@ -408,10 +346,7 @@ class Validator {
             if (schema == null) {
               throw StateError("Undefined schema $schema encountered");
             }
-            final itemInstance = Instance(
-              instance.data[i],
-              path: '${instance.path}/$i',
-            );
+            final itemInstance = Instance(instance.data[i], path: '${instance.path}/$i');
             _validate(schema, itemInstance);
             _setItemAsEvaluated(i);
           }
@@ -419,19 +354,12 @@ class Validator {
           final additionalItemsBool = schema.additionalItemsBool;
           if (additionalItemsSchema != null) {
             for (int i = end; i < actual; i++) {
-              final itemInstance = Instance(
-                instance.data[i],
-                path: '${instance.path}/$i',
-              );
+              final itemInstance = Instance(instance.data[i], path: '${instance.path}/$i');
               _validate(additionalItemsSchema, itemInstance);
             }
           } else if (additionalItemsBool != null) {
             if (!additionalItemsBool && actual > end) {
-              _err(
-                'additionalItems false',
-                instance.path,
-                '${schema.path!}/additionalItems',
-              );
+              _err('additionalItems false', instance.path, '${schema.path!}/additionalItems');
             } else {
               // All the items in this list have been evaluated.
               _setAllItemsAsEvaluated();
@@ -444,17 +372,9 @@ class Validator {
     final maxItems = schema.maxItems;
     final minItems = schema.minItems;
     if (maxItems is int && actual > maxItems) {
-      _err(
-        'maxItems exceeded ($actual vs $maxItems)',
-        instance.path,
-        schema.path!,
-      );
+      _err('maxItems exceeded ($actual vs $maxItems)', instance.path, schema.path!);
     } else if (minItems is int && actual < minItems) {
-      _err(
-        'minItems violated ($actual vs $minItems)',
-        instance.path,
-        schema.path!,
-      );
+      _err('minItems violated ($actual vs $minItems)', instance.path, schema.path!);
     }
 
     if (schema.uniqueItems) {
@@ -462,15 +382,8 @@ class Validator {
       final penultimate = end - 1;
       for (int i = 0; i < penultimate; i++) {
         for (int j = i + 1; j < end; j++) {
-          if (DeepCollectionEquality().equals(
-            instance.data[i],
-            instance.data[j],
-          )) {
-            _err(
-              'uniqueItems violated: $instance [$i]==[$j]',
-              instance.path,
-              schema.path!,
-            );
+          if (DeepCollectionEquality().equals(instance.data[i], instance.data[j])) {
+            _err('uniqueItems violated: $instance [$i]==[$j]', instance.path, schema.path!);
           }
         }
       }
@@ -483,10 +396,7 @@ class Validator {
       var containsItems = [];
       for (var i = 0; i < instance.data.length; i++) {
         var item = instance.data[i];
-        final res = _validateAndCaptureEvaluations(
-          schema.contains,
-          Instance(item),
-        );
+        final res = _validateAndCaptureEvaluations(schema.contains, Instance(item));
         if (res) {
           _setItemAsEvaluated(i);
           containsItems.add(item);
@@ -509,22 +419,14 @@ class Validator {
     if (unevaluatedItems != null && schema.additionalItemsBool is! bool) {
       final actual = instance.data.length;
       if (unevaluatedItems.schemaBool != null) {
-        if (unevaluatedItems.schemaBool == false &&
-            actual > _evaluatedItemCount) {
-          _err(
-            'unevaluatedItems false',
-            instance.path,
-            '${schema.path!}/unevaluatedItems',
-          );
+        if (unevaluatedItems.schemaBool == false && actual > _evaluatedItemCount) {
+          _err('unevaluatedItems false', instance.path, '${schema.path!}/unevaluatedItems');
         }
       } else {
         var evaluatedItemsList = _evaluatedItemsContext.last;
         for (int i = 0; i < evaluatedItemsList.length; i++) {
           if (evaluatedItemsList[i] == false) {
-            final itemInstance = Instance(
-              instance.data[i],
-              path: '${instance.path}/$i',
-            );
+            final itemInstance = Instance(instance.data[i], path: '${instance.path}/$i');
             _validate(unevaluatedItems, itemInstance);
           }
         }
@@ -555,23 +457,15 @@ class Validator {
   }
 
   _validateAllOf(JsonSchema schema, Instance instance) {
-    if (!schema.allOf.every(
-      (s) => _validateAndCaptureEvaluations(s, instance),
-    )) {
-      _err(
-        '${schema.path}: allOf violated $instance',
-        instance.path,
-        '${schema.path!}/allOf',
-      );
+    if (!schema.allOf.every((s) => _validateAndCaptureEvaluations(s, instance))) {
+      _err('${schema.path}: allOf violated $instance', instance.path, '${schema.path!}/allOf');
     }
   }
 
   void _validateAnyOf(JsonSchema schema, Instance instance) {
     bool anyOfValid = false;
     if (!_isInEvaluatedItemsOrPropertiesContext) {
-      anyOfValid = schema.anyOf.any(
-        (s) => _validateAndCaptureEvaluations(s, instance),
-      );
+      anyOfValid = schema.anyOf.any((s) => _validateAndCaptureEvaluations(s, instance));
     } else {
       // `any` will short circuit on the first successful subschema. Each sub-schema needs to be evaluated
       // to properly account for evaluated properties and items.
@@ -582,36 +476,22 @@ class Validator {
     }
     if (!anyOfValid) {
       // TODO: deal with /anyOf
-      _err(
-        '${schema.path}/anyOf: anyOf violated ($instance, ${schema.anyOf})',
-        instance.path,
-        '${schema.path!}/anyOf',
-      );
+      _err('${schema.path}/anyOf: anyOf violated ($instance, ${schema.anyOf})', instance.path, '${schema.path!}/anyOf');
     }
   }
 
   void _validateOneOf(JsonSchema schema, Instance instance) {
     try {
-      schema.oneOf
-          .map((s) => _validateAndCaptureEvaluations(s, instance))
-          .singleWhere((s) => s);
+      schema.oneOf.map((s) => _validateAndCaptureEvaluations(s, instance)).singleWhere((s) => s);
     } on StateError catch (notOneOf) {
       // TODO consider passing back validation errors from sub-validations
-      _err(
-        '${schema.path}/oneOf: violated ${notOneOf.message}',
-        instance.path,
-        '${schema.path!}/oneOf',
-      );
+      _err('${schema.path}/oneOf: violated ${notOneOf.message}', instance.path, '${schema.path!}/oneOf');
     }
   }
 
   void _validateNot(JsonSchema schema, Instance instance) {
     if (Validator(schema.notSchema).validate(instance).isValid) {
-      _err(
-        '${schema.notSchema?.path}: not violated',
-        instance.path,
-        schema.notSchema!.path!,
-      );
+      _err('${schema.notSchema?.path}: not violated', instance.path, schema.notSchema!.path!);
     }
   }
 
@@ -622,31 +502,18 @@ class Validator {
     if (instance.data is! String) return;
 
     // ignore: deprecated_member_use_from_same_package
-    final validator =
-        schema.customFormats[schema.format] ??
-        defaultFormatValidators[schema.format];
+    final validator = schema.customFormats[schema.format] ?? defaultFormatValidators[schema.format];
 
     if (validator == null) {
       // Don't attempt to validate unknown formats.
       return;
     }
 
-    validator(
-      ConcreteValidationContext(
-        instance.path,
-        schema.path!,
-        _err,
-        _warn,
-        schema.schemaVersion,
-      ),
-      instance.data,
-    );
+    validator(ConcreteValidationContext(instance.path, schema.path!, _err, _warn, schema.schemaVersion), instance.data);
   }
 
   void _objectPropertyValidation(JsonSchema schema, Instance instance) {
-    final propMustValidate =
-        schema.additionalPropertiesBool != null &&
-        !schema.additionalPropertiesBool!;
+    final propMustValidate = schema.additionalPropertiesBool != null && !schema.additionalPropertiesBool!;
 
     instance.data.forEach((k, v) {
       // Validate property names against the provided schema, if any.
@@ -680,11 +547,7 @@ class Validator {
           _validate(additionalPropertiesSchema, newInstance);
           _addEvaluatedProp(newInstance);
         } else if (propMustValidate) {
-          _err(
-            'unallowed additional property $k',
-            instance.path,
-            '${schema.path!}/additionalProperties',
-          );
+          _err('unallowed additional property $k', instance.path, '${schema.path!}/additionalProperties');
         } else if (schema.additionalPropertiesBool == true) {
           _addEvaluatedProp(newInstance);
         }
@@ -696,11 +559,7 @@ class Validator {
     schema.propertyDependencies.forEach((k, dependencies) {
       if (instance.data.containsKey(k)) {
         if (!dependencies.every((prop) => instance.data.containsKey(prop))) {
-          _err(
-            'prop $k => $dependencies required',
-            instance.path,
-            '${schema.path!}/dependencies',
-          );
+          _err('prop $k => $dependencies required', instance.path, '${schema.path!}/dependencies');
         } else {
           _addEvaluatedProp(instance);
         }
@@ -712,11 +571,7 @@ class Validator {
     schema.schemaDependencies.forEach((k, otherSchema) {
       if (instance.data.containsKey(k)) {
         if (!_validateAndCaptureEvaluations(otherSchema, instance)) {
-          _err(
-            'prop $k violated schema dependency',
-            instance.path,
-            otherSchema.path!,
-          );
+          _err('prop $k violated schema dependency', instance.path, otherSchema.path!);
         } else {
           _addEvaluatedProp(instance);
         }
@@ -730,17 +585,9 @@ class Validator {
     final minProps = schema.minProperties;
     final maxProps = schema.maxProperties;
     if (numProps < minProps) {
-      _err(
-        'minProperties violated ($numProps < $minProps)',
-        instance.path,
-        schema.path!,
-      );
+      _err('minProperties violated ($numProps < $minProps)', instance.path, schema.path!);
     } else if (maxProps != null && numProps > maxProps) {
-      _err(
-        'maxProperties violated ($numProps > $maxProps)',
-        instance.path,
-        schema.path!,
-      );
+      _err('maxProperties violated ($numProps > $maxProps)', instance.path, schema.path!);
     }
 
     // Required Properties
@@ -748,17 +595,9 @@ class Validator {
       for (final prop in schema.requiredProperties!) {
         if (!instance.data.containsKey(prop)) {
           // One error for the root object that contains the missing property.
-          _err(
-            'required prop missing: $prop from $instance',
-            instance.path,
-            '${schema.path!}/required',
-          );
+          _err('required prop missing: $prop from $instance', instance.path, '${schema.path!}/required');
           // Another error for the property on the root object. (Allows consumers to identify errors for individual fields)
-          _err(
-            'required prop missing: $prop from $instance',
-            '${instance.path}/$prop',
-            '${schema.path!}/required',
-          );
+          _err('required prop missing: $prop from $instance', '${instance.path}/$prop', '${schema.path!}/required');
         }
       }
     }
@@ -876,10 +715,7 @@ class Validator {
     if (schema.dynamicRef != null) {
       _withRefScope(schema.recursiveRef, instance, () {
         JsonSchema nextSchema = schema.resolvePath(schema.dynamicRef);
-        var anchorParent = _findDynamicAnchorParent(
-          schema,
-          nextSchema.dynamicAnchor,
-        );
+        var anchorParent = _findDynamicAnchorParent(schema, nextSchema.dynamicAnchor);
         if (anchorParent != null) {
           _validate(anchorParent, instance);
         } else {
@@ -971,8 +807,7 @@ class Validator {
 
   bool get _isInEvaluatedItemContext => _evaluatedItemsContext.isNotEmpty;
 
-  bool get _isInEvaluatedItemsOrPropertiesContext =>
-      _isInEvaluatedItemContext || _isInEvaluatedPropertiesContext;
+  bool get _isInEvaluatedItemsOrPropertiesContext => _isInEvaluatedItemContext || _isInEvaluatedPropertiesContext;
 
   _setItemAsEvaluated(int position) {
     if (_isInEvaluatedItemContext) {
@@ -998,8 +833,7 @@ class Validator {
     }
   }
 
-  int? get _evaluatedItemCount =>
-      _evaluatedItemsContext.lastOrNull?.where((element) => element).length;
+  int? get _evaluatedItemCount => _evaluatedItemsContext.lastOrNull?.where((element) => element).length;
 
   //////
   // Helper functions to deal with unevaluatedProperties.
@@ -1016,8 +850,7 @@ class Validator {
     }
   }
 
-  bool get _isInEvaluatedPropertiesContext =>
-      _evaluatedPropertiesContext.isNotEmpty;
+  bool get _isInEvaluatedPropertiesContext => _evaluatedPropertiesContext.isNotEmpty;
 
   void _addEvaluatedProp(Instance i) {
     if (_evaluatedPropertiesContext.isNotEmpty) {

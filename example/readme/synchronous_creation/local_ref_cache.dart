@@ -47,8 +47,7 @@ main() {
     r"$id": "https://example.com/geographical-location.schema.json",
     r"$schema": "http://json-schema.org/draft-06/schema#",
     "title": "Longitude and Latitude",
-    "description":
-        "A geographical coordinate on a planet (most commonly Earth).",
+    "description": "A geographical coordinate on a planet (most commonly Earth).",
     "required": ["latitude", "longitude"],
     "type": "object",
     "properties": {
@@ -59,9 +58,7 @@ main() {
   };
 
   final RefProvider refProvider = RefProvider.sync((String ref) {
-    final Map references = {
-      'https://example.com/geographical-location.schema.json': referencedSchema,
-    };
+    final Map references = {'https://example.com/geographical-location.schema.json': referencedSchema};
 
     if (references.containsKey(ref)) {
       return references[ref];
@@ -85,8 +82,6 @@ main() {
     {'name': 'Nowhereville', 'latitude': -2000, 'longitude': 7836},
   ];
 
-  print(
-    '${json.encode(workivaLocations)} => ${schema.validate(workivaLocations)}',
-  );
+  print('${json.encode(workivaLocations)} => ${schema.validate(workivaLocations)}');
   print('${json.encode(badLocations)} => ${schema.validate(badLocations)}');
 }

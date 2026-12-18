@@ -47,10 +47,7 @@ main() async {
   var customVocabulary = CustomVocabulary(
     // Name of the vocabulary.
     Uri.parse("http://localhost/vocab/date-range"),
-    {
-      'minDate': CustomKeyword(_dateSetter, _validateMinDate),
-      'maxDate': CustomKeyword(_dateSetter, _validateMaxDate),
-    },
+    {'minDate': CustomKeyword(_dateSetter, _validateMinDate), 'maxDate': CustomKeyword(_dateSetter, _validateMaxDate)},
   );
   var schema = await JsonSchema.createFromUrl(
     schemaUrl,
@@ -78,11 +75,7 @@ Object _dateSetter(JsonSchema s, Object? value) {
 }
 
 // Validate the given data against the property.
-ValidationContext _validateMinDate(
-  ValidationContext context,
-  Object schemaProperty,
-  Object instanceData,
-) {
+ValidationContext _validateMinDate(ValidationContext context, Object schemaProperty, Object instanceData) {
   if (schemaProperty is! DateTime) {
     context.addError('schema is not a date time object.');
   }
@@ -104,11 +97,7 @@ ValidationContext _validateMinDate(
 }
 
 // Validate the given data against the property.
-ValidationContext _validateMaxDate(
-  ValidationContext context,
-  Object schemaProperty,
-  Object instanceData,
-) {
+ValidationContext _validateMaxDate(ValidationContext context, Object schemaProperty, Object instanceData) {
   if (schemaProperty is! DateTime) {
     context.addError('schema is not a date time object.');
   }

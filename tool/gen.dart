@@ -30,8 +30,7 @@ bool generateFileMapFromDirectory(
   Map<String, String> schemaFiles = {};
   for (final directory in directories) {
     for (final file in _jsonFiles(directory)) {
-      schemaFiles[file.path.replaceFirst(directory, host)] = file
-          .readAsStringSync();
+      schemaFiles[file.path.replaceFirst(directory, host)] = file.readAsStringSync();
     }
   }
 
@@ -47,7 +46,15 @@ Map<String, $rootType> $variableName = {
 ''';
 
   generatedFile.writeAsStringSync(fileContents);
-  return oldGeneratedContents != fileContents;
+
+  // Format the output the same way CI does, so the generated files are stable under `dart format`.
+  final formatResult = Process.runSync('dart', ['format', '--line-length=120', outputFile]);
+  if (formatResult.exitCode != 0) {
+    stderr.write(formatResult.stderr);
+    exit(formatResult.exitCode);
+  }
+
+  return oldGeneratedContents != generatedFile.readAsStringSync();
 }
 
 // Schema File map entry generator.
@@ -59,10 +66,7 @@ String _generateRemoteEntries(
   final List<String> entries = [];
   bool isFirst = true;
   schemaFiles.forEach((String path, String fileContents) {
-    if (skipFiles
-            .firstWhereOrNull((fileName) => path.endsWith(fileName))
-            ?.isNotEmpty ==
-        true) {
+    if (skipFiles.firstWhereOrNull((fileName) => path.endsWith(fileName))?.isNotEmpty == true) {
       return;
     }
     entries.add(
@@ -92,8 +96,7 @@ void main([List<String>? args]) {
   bool shouldCheck = argsMutableCopy.contains('--check');
   argsMutableCopy.removeWhere((arg) => arg == '--check');
 
-  if (argsMutableCopy.isEmpty ||
-      argsMutableCopy[0] == 'specification_remotes') {
+  if (argsMutableCopy.isEmpty || argsMutableCopy[0] == 'specification_remotes') {
     final bool didChange = generateFileMapFromDirectory(
       [remotesDirectory],
       remotesOutputFile,
@@ -101,9 +104,7 @@ void main([List<String>? args]) {
       variableName: 'specificationRemotes',
     );
     if (didChange) {
-      print(
-        'Generation changed specification_remotes.dart. Please check in latest changes.',
-      );
+      print('Generation changed specification_remotes.dart. Please check in latest changes.');
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for specification_remotes.');
@@ -118,9 +119,7 @@ void main([List<String>? args]) {
       variableName: 'additionalRemotes',
     );
     if (didChange) {
-      print(
-        'Generation changed additional_remotes.dart. Please check in latest changes.',
-      );
+      print('Generation changed additional_remotes.dart. Please check in latest changes.');
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for additional_remotes.');
@@ -135,9 +134,7 @@ void main([List<String>? args]) {
       variableName: 'specificationTests',
     );
     if (didChange) {
-      print(
-        'Generation changed additional_remotes.dart. Please check in latest changes.',
-      );
+      print('Generation changed additional_remotes.dart. Please check in latest changes.');
       if (shouldCheck) exit(1);
     } else {
       print('No formatting changes were made for additional_remotes.');

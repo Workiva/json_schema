@@ -26,14 +26,7 @@ const _defaultHeadersList = [
   'user-agent',
 ];
 
-const _defaultMethodsList = [
-  'DELETE',
-  'GET',
-  'OPTIONS',
-  'PATCH',
-  'POST',
-  'PUT',
-];
+const _defaultMethodsList = ['DELETE', 'GET', 'OPTIONS', 'PATCH', 'POST', 'PUT'];
 
 Map<String, String> _defaultHeaders = {
   accessControlExposeHeaders: '',
@@ -43,9 +36,7 @@ Map<String, String> _defaultHeaders = {
   accessControlMaxAge: '86400',
 };
 
-final _defaultHeadersAll = _defaultHeaders.map(
-  (key, value) => MapEntry(key, [value]),
-);
+final _defaultHeadersAll = _defaultHeaders.map((key, value) => MapEntry(key, [value]));
 
 typedef OriginChecker = bool Function(String origin);
 
@@ -53,10 +44,7 @@ bool originAllowAll(String origin) => true;
 
 OriginChecker originOneOf(List<String> origins) =>
     (origin) => origins.contains(origin);
-Middleware corsHeaders({
-  Map<String, String>? headers,
-  OriginChecker originChecker = originAllowAll,
-}) {
+Middleware corsHeaders({Map<String, String>? headers, OriginChecker originChecker = originAllowAll}) {
   final headersAll = headers?.map((key, value) => MapEntry(key, [value]));
   return (Handler handler) {
     return (Request request) async {

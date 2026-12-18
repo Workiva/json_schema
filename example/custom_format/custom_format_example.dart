@@ -38,10 +38,7 @@
 
 import 'package:json_schema/json_schema.dart';
 
-ValidationContext screamingCapsValidator(
-  ValidationContext context,
-  String instanceData,
-) {
+ValidationContext screamingCapsValidator(ValidationContext context, String instanceData) {
   if (instanceData.toUpperCase() != instanceData) {
     context.addError('"screaming-caps" format not accepted $instanceData');
   }

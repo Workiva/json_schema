@@ -61,8 +61,7 @@ void main() {
     (MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09'),
   );
   final draft2019Format = specificationTests.entries.where(
-    (MapEntry<String, String> entry) =>
-        entry.key.startsWith('/draft2019-09/optional/format'),
+    (MapEntry<String, String> entry) => entry.key.startsWith('/draft2019-09/optional/format'),
   );
   final allDraft2020 = specificationTests.entries.where(
     (MapEntry<String, String> entry) => entry.key.startsWith('/draft2020-12'),
@@ -91,12 +90,8 @@ void main() {
     }
 
     for (final testEntry in allTests) {
-      checkResult(
-        List<ValidationError> validationResults,
-        bool? expectedResult,
-      ) {
-        if (validationResults.isEmpty != expectedResult &&
-            expectedResult == true) {
+      checkResult(List<ValidationError> validationResults, bool? expectedResult) {
+        if (validationResults.isEmpty != expectedResult && expectedResult == true) {
           for (final error in validationResults) {
             print(error);
           }
@@ -104,61 +99,45 @@ void main() {
         expect(validationResults.isEmpty, expectedResult);
       }
 
-      group(
-        'Validations ($shortSchemaVersion) ${path.basename(testEntry.key)}',
-        () {
-          // Skip these for now - reason shown.
-          if (skipFiles.contains(path.basename(testEntry.key))) return;
+      group('Validations ($shortSchemaVersion) ${path.basename(testEntry.key)}', () {
+        // Skip these for now - reason shown.
+        if (skipFiles.contains(path.basename(testEntry.key))) return;
 
-          final List tests = json.decode(testEntry.value);
-          for (final testEntry in tests) {
-            final schemaData = testEntry['schema'];
-            final description = testEntry['description'];
-            final List validationTests = testEntry['tests'];
+        final List tests = json.decode(testEntry.value);
+        for (final testEntry in tests) {
+          final schemaData = testEntry['schema'];
+          final description = testEntry['description'];
+          final List validationTests = testEntry['tests'];
 
-            for (final validationTest in validationTests) {
-              final String? validationDescription =
-                  validationTest['description'];
-              final String testName = '$description : $validationDescription';
+          for (final validationTest in validationTests) {
+            final String? validationDescription = validationTest['description'];
+            final String testName = '$description : $validationDescription';
 
-              // Individual test cases to skip - reason listed in comments.
-              if (skipTests.contains(testName)) continue;
+            // Individual test cases to skip - reason listed in comments.
+            if (skipTests.contains(testName)) continue;
 
-              test(testName, () {
-                final instance = validationTest['data'];
-                ValidationResults? validationResults;
-                final bool? expectedResult = validationTest['valid'];
+            test(testName, () {
+              final instance = validationTest['data'];
+              ValidationResults? validationResults;
+              final bool? expectedResult = validationTest['valid'];
 
-                if (isSync) {
-                  final schema = JsonSchema.create(
-                    schemaData,
-                    schemaVersion: schemaVersion,
-                    refProvider: refProvider,
-                  );
-                  validationResults = schema.validate(
-                    instance,
-                    validateFormats: validateFormats,
-                  );
-                  expect(validationResults.isValid, expectedResult);
-                } else {
-                  final checkResultAsync = expectAsync2(checkResult);
-                  JsonSchema.createAsync(
-                    schemaData,
-                    schemaVersion: schemaVersion,
-                    refProvider: refProvider,
-                  ).then((schema) {
-                    validationResults = schema.validate(
-                      instance,
-                      validateFormats: validateFormats,
-                    );
-                    checkResultAsync(validationResults!.errors, expectedResult);
-                  });
-                }
-              });
-            }
+              if (isSync) {
+                final schema = JsonSchema.create(schemaData, schemaVersion: schemaVersion, refProvider: refProvider);
+                validationResults = schema.validate(instance, validateFormats: validateFormats);
+                expect(validationResults.isValid, expectedResult);
+              } else {
+                final checkResultAsync = expectAsync2(checkResult);
+                JsonSchema.createAsync(schemaData, schemaVersion: schemaVersion, refProvider: refProvider).then((
+                  schema,
+                ) {
+                  validationResults = schema.validate(instance, validateFormats: validateFormats);
+                  checkResultAsync(validationResults!.errors, expectedResult);
+                });
+              }
+            });
           }
-        },
-      );
+        }
+      });
     }
   }
 
@@ -178,30 +157,10 @@ void main() {
   });
 
   //Run all tests asynchronously with no ref provider.
-  runAllTestsForDraftX(
-    SchemaVersion.draft4,
-    allDraft4,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft6,
-    allDraft6,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft7,
-    allDraft7,
-    commonSkippedTestFiles,
-    commonSkippedTests,
-  );
-  runAllTestsForDraftX(
-    SchemaVersion.draft2019_09,
-    allDraft2019,
-    draft2019SkippedTestFiles,
-    commonSkippedTests,
-  );
+  runAllTestsForDraftX(SchemaVersion.draft4, allDraft4, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft6, allDraft6, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft7, allDraft7, commonSkippedTestFiles, commonSkippedTests);
+  runAllTestsForDraftX(SchemaVersion.draft2019_09, allDraft2019, draft2019SkippedTestFiles, commonSkippedTests);
   runAllTestsForDraftX(
     SchemaVersion.draft2019_09,
     draft2019Format,
@@ -209,12 +168,7 @@ void main() {
     commonSkippedTests,
     validateFormats: true,
   );
-  runAllTestsForDraftX(
-    SchemaVersion.draft2020_12,
-    allDraft2020,
-    draft2020SkippedTestFiles,
-    commonSkippedTests,
-  );
+  runAllTestsForDraftX(SchemaVersion.draft2020_12, allDraft2020, draft2020SkippedTestFiles, commonSkippedTests);
 
   // Run all tests synchronously with a sync json provider.
   runAllTestsForDraftX(

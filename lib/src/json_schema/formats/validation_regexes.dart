@@ -37,9 +37,7 @@ class JsonSchemaValidationRegexes {
 
   // From: https://github.com/johno/domain-regex/blob/master/index.js
   // Spec: https://datatracker.ietf.org/doc/html/rfc1034
-  static RegExp idnHostname = RegExp(
-    r'\b((?=[a-z0-9-]{1,63}\.)(xn--)?[a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,63}\b',
-  );
+  static RegExp idnHostname = RegExp(r'\b((?=[a-z0-9-]{1,63}\.)(xn--)?[a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,63}\b');
 
   // Spec: https://datatracker.ietf.org/doc/html/rfc1123
   static RegExp idnHostnameDraft2019 = RegExp(
@@ -60,9 +58,7 @@ class JsonSchemaValidationRegexes {
 
   // Spec: https://tools.ietf.org/html/rfc3339#section-5.6
   // From: https://www.oreilly.com/library/view/regular-expressions-cookbook/9781449327453/ch04s07.html
-  static RegExp fullDate = RegExp(
-    r'^([0-9]{4})(-?)(1[0-2]|0[1-9])\2(3[01]|0[1-9]|[12][0-9])$',
-  );
+  static RegExp fullDate = RegExp(r'^([0-9]{4})(-?)(1[0-2]|0[1-9])\2(3[01]|0[1-9]|[12][0-9])$');
 
   // https://json-schema.org/draft/2019-09/json-schema-core.html#rfc.section.8.2.3
   static RegExp anchor = RegExp(r"^[A-Za-z][\w\-.:]+$");
