@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before adopting new releases to reduce supply chain risk
+    cooldown:
+      default-days: 4
+    groups:
+      gha:
+        patterns: ["*"]
+
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 4
+    groups:
+      major:
+        update-types: ["major"]
+      minor:
+        update-types: ["minor", "patch"]
